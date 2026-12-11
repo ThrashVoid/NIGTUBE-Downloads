@@ -45,15 +45,18 @@
 <h3>YouTube API Services</h3>
 <p>NIGTUBE uses YouTube API Services. By using the app's Google sign-in features you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your data is described in the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
 
-<h2 id="music-session">4. YouTube Music browser session (optional)</h2>
-<p>Because Google's OAuth does not currently work for YouTube Music's personal Home, the app can instead accept a browser session that you copy yourself from your own signed-in music.youtube.com request using your browser's developer tools. You paste it into a masked field in the app. The app checks it against YouTube Music, then stores it in Windows Credential Manager on your device (split across several entries because of Credential Manager size limits). The session is only sent to <code>music.youtube.com</code>, with redirects disabled, and never to the developer or anyone else. The app does not read your browser's cookie database. A browser session grants access to your account, so use it only on a build you trust and never paste it into chats or public issues.</p>
+<h2 id="music-session">4. Signing in to YouTube Music</h2>
+<p>Choosing <em>Sign in with Google</em> opens Google's own sign-in page in a window inside the app, hosted by the Microsoft Edge WebView2 runtime. You type your Google password and any two-step verification into Google's page; the app does not read, receive or store your password. When the sign-in reaches <code>music.youtube.com</code>, the app reads that window's YouTube session cookies from its own WebView2 profile (<code>%LOCALAPPDATA%\NIGTUBE-Rust\SignIn</code>), checks them against YouTube Music, and stores them in Windows Credential Manager on your device (split across several entries because of Credential Manager size limits). It never reads your web browser's cookies.</p>
+<p>As an advanced alternative, you can paste a session you copied yourself from your own signed-in music.youtube.com request using your browser's developer tools; it is checked and stored the same way.</p>
+<p>Either way, the session is only sent to <code>music.youtube.com</code>, with redirects disabled, and never to the developer or anyone else. A session grants access to your account, so use it only on a build you trust and never paste it into chats or public issues.</p>
 
 <h2 id="local-files">5. Data stored on your device</h2>
 <table>
 <thead><tr><th scope="col">Item</th><th scope="col">Location</th><th scope="col">Contents</th></tr></thead>
 <tbody>
 <tr><td>Google OAuth tokens</td><td>Windows Credential Manager</td><td>Access and refresh tokens</td></tr>
-<tr><td>YouTube Music browser session</td><td>Windows Credential Manager</td><td>Session headers you pasted</td></tr>
+<tr><td>YouTube Music session</td><td>Windows Credential Manager</td><td>Session cookies from the in-app sign-in, or headers you pasted</td></tr>
+<tr><td>Sign-in and player windows</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust\SignIn</code> and <code>\Player</code></td><td>WebView2 browser profiles: Google and YouTube cookies and cache for the sign-in page and the embedded player</td></tr>
 <tr><td>Home cache</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust\home-cache.json</code></td><td>Profile display name (no email address), shelf titles, track IDs, titles, artists and artwork URLs, and a hash of non-secret session identifiers. No cookies, headers or tokens. Expires after 7 days and is deleted on Disconnect, account switch or sign-out.</td></tr>
 <tr><td>Preferences, audio settings, download history, staging and playback cache</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust</code></td><td>App settings, such as output device and equalizer, and temporary files</td></tr>
 <tr><td>Downloaded MP3s</td><td>Windows Downloads folder</td><td>Audio files you chose to download</td></tr>
@@ -67,12 +70,12 @@
 <li><strong>YouTube Music</strong> (music.youtube.com): browsing, search, recommendations and playlists if you connect a browser session.</li>
 <li><strong>LRCLIB</strong> (lrclib.net): to fetch synced lyrics, the app sends the track title, artist and related track details. No account information is sent.</li>
 <li><strong>GitHub</strong> (github.com): where the app is downloaded from. GitHub receives your request when you download a release. The app itself does not contact GitHub for tracking.</li>
-<li><strong>yt-dlp</strong>: an open-source helper program that ships beside the app and runs on your PC to resolve and download audio from YouTube. It contacts YouTube from your device.</li>
+<li><strong>yt-dlp</strong>: an open-source helper program installed with the app and runs on your PC to resolve and download audio from YouTube. It contacts YouTube from your device.</li>
 </ul>
 
 <h2 id="control">7. Your choices: disconnect and revoke access</h2>
 <ul>
-<li><strong>In the app:</strong> choose <em>Disconnect</em>. This revokes the Google token with Google, deletes the stored tokens, and clears both the Google OAuth connection and the YouTube Music browser session. It also deletes the Home cache.</li>
+<li><strong>In the app:</strong> choose <em>Disconnect</em>. This revokes the Google token with Google, deletes the stored tokens, and clears both the Google OAuth connection and the YouTube Music session. It also deletes the Home cache, and the next sign-in starts from a signed-out Google page. Uninstalling the app (Settings &gt; Apps) removes the program; to remove sign-in data too, delete <code>%LOCALAPPDATA%\NIGTUBE-Rust</code> and the NIGTUBE entries in Credential Manager.</li>
 <li><strong>From Google:</strong> you can review and remove NIGTUBE's access at any time at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</li>
 <li>You can use much of the app without signing in.</li>
 </ul>
