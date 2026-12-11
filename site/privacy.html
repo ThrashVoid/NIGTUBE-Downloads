@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - NIGTUBE</title>
+<meta name="description" content="How the NIGTUBE desktop app handles your data. NIGTUBE runs locally and the developer does not collect your data.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>NIGTUBE</span></a>
+<nav aria-label="Primary"><ul><li><a href="/">Home</a></li><li><a href="/privacy" aria-current="page">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Privacy Policy</h1>
+<p class="muted">Effective date: 11 December 2026. Developer: ThrashVoid.</p>
+<div class="notice"><strong>In short:</strong> NIGTUBE is a desktop app that runs on your PC. There is no NIGTUBE server. The developer does not receive, collect, store, sell or share your data, including any data from your Google account.</div>
+
+<h2 id="about">1. About NIGTUBE</h2>
+<p>NIGTUBE is a native Windows music player (the "app"). It is an independent project and is not affiliated with, endorsed by, or sponsored by Google or YouTube. This policy explains what the app does with information on your device and which third-party services it contacts directly.</p>
+
+<h2 id="no-server">2. No developer server; no data collection</h2>
+<p>The app runs locally. It has no NIGTUBE backend, account system, analytics, advertising or telemetry. The developer does not receive, collect, store, sell, rent or share any information about you or your use of the app. This website sets no cookies and uses no analytics, trackers or external fonts.</p>
+
+<h2 id="google-data">3. Google user data and YouTube API Services</h2>
+<p>If you choose to sign in with Google, the app uses OAuth 2.0 (a desktop flow that returns to a temporary local address on your own PC, <code>127.0.0.1</code>) to request one permission (scope):</p>
+<p><code>https://www.googleapis.com/auth/youtube.readonly</code>: view your YouTube account.</p>
+<h3>How it is used</h3>
+<p>The app uses this access only to call the YouTube Data API on your behalf to show you your own YouTube search results and playlists inside the app. Nothing else is done with it. The data is displayed on your screen and is not used for advertising, profiling, analytics, or any purpose other than providing this feature to you.</p>
+<h3>Where it is stored</h3>
+<p>The OAuth access and refresh tokens are stored on your device in Windows Credential Manager. They are sent only to Google (<code>oauth2.googleapis.com</code> and <code>www.googleapis.com</code>). They are never sent to the developer or any other party. YouTube data fetched with them is held in memory while shown and is not transmitted anywhere else.</p>
+<h3>Sharing and transfer</h3>
+<p>The app does not transfer, sell, or share Google user data with anyone. No human, including the developer, can read it, because it never leaves your device.</p>
+<h3>Limited Use disclosure</h3>
+<p>NIGTUBE's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<h3>YouTube API Services</h3>
+<p>NIGTUBE uses YouTube API Services. By using the app's Google sign-in features you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your data is described in the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
+
+<h2 id="music-session">4. YouTube Music browser session (optional)</h2>
+<p>Because Google's OAuth does not currently work for YouTube Music's personal Home, the app can instead accept a browser session that you copy yourself from your own signed-in music.youtube.com request using your browser's developer tools. You paste it into a masked field in the app. The app checks it against YouTube Music, then stores it in Windows Credential Manager on your device (split across several entries because of Credential Manager size limits). The session is only sent to <code>music.youtube.com</code>, with redirects disabled, and never to the developer or anyone else. The app does not read your browser's cookie database. A browser session grants access to your account, so use it only on a build you trust and never paste it into chats or public issues.</p>
+
+<h2 id="local-files">5. Data stored on your device</h2>
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col">Location</th><th scope="col">Contents</th></tr></thead>
+<tbody>
+<tr><td>Google OAuth tokens</td><td>Windows Credential Manager</td><td>Access and refresh tokens</td></tr>
+<tr><td>YouTube Music browser session</td><td>Windows Credential Manager</td><td>Session headers you pasted</td></tr>
+<tr><td>Home cache</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust\home-cache.json</code></td><td>Profile display name (no email address), shelf titles, track IDs, titles, artists and artwork URLs, and a hash of non-secret session identifiers. No cookies, headers or tokens. Expires after 7 days and is deleted on Disconnect, account switch or sign-out.</td></tr>
+<tr><td>Preferences, audio settings, download history, staging and playback cache</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust</code></td><td>App settings, such as output device and equalizer, and temporary files</td></tr>
+<tr><td>Downloaded MP3s</td><td>Windows Downloads folder</td><td>Audio files you chose to download</td></tr>
+</tbody></table>
+<p>You can delete these files at any time. Uninstalling the app (deleting its folder) and removing the entries above removes all local data.</p>
+
+<h2 id="third-parties">6. Third parties the app contacts directly</h2>
+<p>Your device connects directly to these services. The developer is not involved and does not see these requests. Each service has its own privacy policy and receives ordinary connection information such as your IP address.</p>
+<ul>
+<li><strong>Google and YouTube</strong> (accounts.google.com, oauth2.googleapis.com, www.googleapis.com, www.youtube.com, i.ytimg.com, googlevideo.com): sign-in, YouTube Data API requests, thumbnails, and audio and video streams. Online playback uses the official YouTube embedded player, hosted inside your PC by the Microsoft Edge WebView2 runtime. That player is operated by YouTube and may set cookies or collect data under Google's policies. See the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</li>
+<li><strong>YouTube Music</strong> (music.youtube.com): browsing, search, recommendations and playlists if you connect a browser session.</li>
+<li><strong>LRCLIB</strong> (lrclib.net): to fetch synced lyrics, the app sends the track title, artist and related track details. No account information is sent.</li>
+<li><strong>GitHub</strong> (github.com): where the app is downloaded from. GitHub receives your request when you download a release. The app itself does not contact GitHub for tracking.</li>
+<li><strong>yt-dlp</strong>: an open-source helper program that ships beside the app and runs on your PC to resolve and download audio from YouTube. It contacts YouTube from your device.</li>
+</ul>
+
+<h2 id="control">7. Your choices: disconnect and revoke access</h2>
+<ul>
+<li><strong>In the app:</strong> choose <em>Disconnect</em>. This revokes the Google token with Google, deletes the stored tokens, and clears both the Google OAuth connection and the YouTube Music browser session. It also deletes the Home cache.</li>
+<li><strong>From Google:</strong> you can review and remove NIGTUBE's access at any time at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</li>
+<li>You can use much of the app without signing in.</li>
+</ul>
+
+<h2 id="retention">8. Retention</h2>
+<p>The developer holds no data about you. Data on your device stays until you disconnect, delete it, or it expires (the Home cache after 7 days).</p>
+
+<h2 id="children">9. Children</h2>
+<p>NIGTUBE is not directed to children under 13 (or the minimum age in your country), and the developer knowingly collects no information from anyone, including children.</p>
+
+<h2 id="security">10. Security</h2>
+<p>Credentials are kept in Windows Credential Manager rather than plain files, and the app sends them only to the Google or YouTube hosts named above. No method of storage is perfectly secure; protect your Windows account.</p>
+
+<h2 id="changes">11. Changes to this policy</h2>
+<p>If the app's data practices change, this page will be updated and the effective date revised. Material changes involving Google user data will be made here before the app begins any new use of it.</p>
+
+<h2 id="contact">12. Contact</h2>
+<p>Questions about this policy: open an issue at <a href="https://github.com/ThrashVoid/NIGTUBE-Downloads/issues">https://github.com/ThrashVoid/NIGTUBE-Downloads/issues</a>. Please do not post credentials, session data or other secrets in a public issue.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<ul><li><a href="/">Home</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="https://github.com/ThrashVoid/NIGTUBE-Downloads/releases/latest">Download</a></li><li><a href="https://github.com/ThrashVoid/NIGTUBE-Downloads/issues">Contact</a></li></ul>
+<p>&copy; ThrashVoid. NIGTUBE is an independent project and is not affiliated with, endorsed by, or sponsored by Google or YouTube. YouTube and Google are trademarks of Google LLC.</p>
+</div></footer>
+</body>
+</html>
