@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NIGTUBE: YouTube Music for Windows, without the browser</title>
-<meta name="description" content="NIGTUBE is a small native Windows player for your YouTube Music library, with your Home mixes, playlists, synced lyrics, a queue and a 10-band equalizer.">
+<meta name="description" content="NIGTUBE is a native Windows player for your YouTube Music library: Home mixes, playlists, synced lyrics, a queue and a 10-band equalizer. Free download.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d0a0f">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NIGTUBE: YouTube Music, without the browser">
-<meta property="og:description" content="A small native Windows player for your YouTube Music library. Free download.">
+<meta property="og:description" content="A native Windows player for your YouTube Music library. Free download.">
 <meta property="og:image" content="https://nigtube-thrash-prxs-projects.vercel.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,95 +17,141 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');else document.documentElement.classList.add('no-motion')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="bar">
-  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">NIGTUBE</a>
+  <a class="brand" href="/"><svg viewBox="0 0 512 512" aria-hidden="true"><g fill="currentColor"><rect x="142.3" y="130.6" width="53.2" height="250.9" rx="26.6"/><rect x="229.4" y="166.4" width="53.2" height="179.2" rx="26.6"/><rect x="316.4" y="202.2" width="53.2" height="107.5" rx="26.6"/></g></svg>NIGTUBE</a>
   <nav aria-label="Primary">
-    <a class="doc-link" href="/privacy">Privacy</a>
-    <a class="doc-link" href="/terms">Terms</a>
-    <a class="get" href="#install">Download</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="#download">Download</a>
   </nav>
 </header>
 
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 id="hero-title"><span class="line">YouTube Music,</span> <span class="line">without the browser.</span></h1>
-    <p class="lead"><strong>NIGTUBE is a small native player for Windows.</strong> Your Home mixes, playlists, synced lyrics and a real equalizer, in a window that starts in a moment and stays out of your way.</p>
-    <div class="cta">
-      <a class="download" href="https://github.com/ThrashVoid/NIGTUBE-Downloads/releases/latest/download/NIGTUBE-Windows.zip">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10 4.5v7H3zm8-1.2L21 3v8.5H11zM3 12.5h7v7l-7-1zm8 0h10V21l-10-1.4z"/></svg>
-        Download for Windows
-      </a>
-      <p class="fineprint">Free. Windows 10 and 11, 64-bit. About 29 MB.</p>
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero-pin">
+    <p class="wordmark" aria-hidden="true">NIGTUBE</p>
+    <h1 id="hero-title">YouTube Music, without the browser. <span>A native player for Windows.</span></h1>
+    <p class="spec tr small"><b>Build 2026.12.11</b>Free download</p>
+    <p class="spec bl small"><b>Windows 10 and 11</b>64-bit, about 29 MB</p>
+    <p class="spec br small"><b>Written in Rust</b>No browser engine for its interface</p>
+    <div class="product" id="product">
+      <div class="float">
+        <div class="screen"><img src="/img/home.webp" width="1460" height="960" fetchpriority="high" alt="NIGTUBE's Home screen: shelves of album covers, a Now playing panel and the player bar."></div>
+      </div>
+      <div class="floor" aria-hidden="true"></div>
     </div>
-  </div>
-  <div class="stage" id="stage">
-    <div class="glow" aria-hidden="true"></div>
-    <div class="window" id="window">
-      <img src="/img/home.webp" width="1460" height="960" alt="NIGTUBE's Home screen: quick picks and listen-again shelves of album art, a Now playing panel with the up-next list, and the player bar along the bottom." fetchpriority="high">
+    <div class="dock" id="dock" aria-label="Now playing preview">
+      <div class="cover"><img src="/img/covers/06.webp" width="48" height="48" alt=""></div>
+      <div class="meta"><b>Afterglow FM</b><span>Neon Saints</span><div class="track" aria-hidden="true"><i></i></div></div>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <a class="get" href="https://github.com/ThrashVoid/NIGTUBE-Downloads/releases/latest/download/NIGTUBE-Windows.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10 4.5v7H3zm8-1.2L21 3v8.5H11zM3 12.5h7v7l-7-1zm8 0h10V21l-10-1.4z"/></svg>Download</a>
     </div>
   </div>
 </section>
 
+<section class="statement" aria-label="What NIGTUBE is">
+  <p id="statement">Everything you play on YouTube Music, from your Home mixes and playlists to lyrics that follow every line, now lives in one quiet window on your PC instead of another browser tab.</p>
+</section>
+
 <section class="tour" aria-labelledby="tour-title">
-  <div class="tour-intro">
-    <h2 id="tour-title">Everything you play, one window.</h2>
-    <p>Keep scrolling to turn through the app.</p>
-  </div>
   <div class="tour-track" id="tour">
     <div class="tour-pin">
-      <ol class="tour-list" id="tour-list" aria-label="Screens">
-        <li class="on"><h3>Home</h3><p>Your YouTube Music mixes and shelves, shown straight away from the last visit while fresh ones load.</p></li>
-        <li><h3>Search</h3><p>Songs, artists, albums and playlists from one box. Press Ctrl K from anywhere.</p></li>
-        <li><h3>Now playing</h3><p>Big artwork, what's up next, and a one-click MP3 download.</p></li>
-        <li><h3>Lyrics</h3><p>Time-synced lyrics that follow the song, from the open LRCLIB library.</p></li>
-        <li><h3>Queue</h3><p>Reorder what plays next. Media keys and the Windows media overlay just work.</p></li>
-      </ol>
-      <p class="tour-caption" id="tour-caption" aria-live="polite"></p>
+      <div>
+        <h2 id="tour-title">One window, every view.</h2>
+        <ol class="tour-list" id="tour-list" aria-label="Screens">
+          <li class="on"><h3>Home</h3><p>Your mixes and shelves appear straight away from your last visit while fresh ones load.</p></li>
+          <li><h3>Search</h3><p>Songs, artists, albums and playlists from one box. Press Ctrl K from anywhere.</p></li>
+          <li><h3>Now playing</h3><p>Big artwork, what plays next, and a one-click MP3 download.</p></li>
+          <li><h3>Lyrics</h3><p>Time-synced lyrics that follow the song, from the open LRCLIB library.</p></li>
+          <li><h3>Queue</h3><p>Reorder what plays next. Media keys and the Windows media overlay work too.</p></li>
+        </ol>
+        <p class="tour-caption" id="tour-caption" aria-live="polite"></p>
+      </div>
       <div class="turret">
-        <div class="drum" id="drum" style="--r:520px">
-          <figure class="face" style="--i:0"><img src="/img/home-730.webp" srcset="/img/home-730.webp 730w, /img/home.webp 1460w" sizes="(max-width:900px) 90vw, 760px" width="1460" height="960" loading="lazy" alt="Home screen with shelves of album art."><figcaption>Home</figcaption></figure>
-          <figure class="face" style="--i:1"><img src="/img/search-results-730.webp" srcset="/img/search-results-730.webp 730w, /img/search-results.webp 1460w" sizes="(max-width:900px) 90vw, 760px" width="1460" height="960" loading="lazy" alt="Search results for songs, artists and albums."><figcaption>Search</figcaption></figure>
-          <figure class="face" style="--i:2"><img src="/img/player-730.webp" srcset="/img/player-730.webp 730w, /img/player.webp 1460w" sizes="(max-width:900px) 90vw, 760px" width="1460" height="960" loading="lazy" alt="Full-screen now playing view with large artwork and the up-next list."><figcaption>Now playing</figcaption></figure>
-          <figure class="face" style="--i:3"><img src="/img/lyrics-730.webp" srcset="/img/lyrics-730.webp 730w, /img/lyrics.webp 1460w" sizes="(max-width:900px) 90vw, 760px" width="1460" height="960" loading="lazy" alt="Synced lyrics view with the current line highlighted."><figcaption>Lyrics</figcaption></figure>
-          <figure class="face" style="--i:4"><img src="/img/queue-730.webp" srcset="/img/queue-730.webp 730w, /img/queue.webp 1460w" sizes="(max-width:900px) 90vw, 760px" width="1460" height="960" loading="lazy" alt="Queue panel listing the songs that play next."><figcaption>Queue</figcaption></figure>
+        <div class="drum" id="drum" style="--r:540px">
+          <figure class="face" style="--i:0"><img src="/img/home-730.webp" srcset="/img/home-730.webp 730w, /img/home.webp 1460w" sizes="(max-width:900px) 92vw, 780px" width="1460" height="960" loading="lazy" alt="Home screen with shelves of album covers and the Now playing panel."><figcaption>Home</figcaption></figure>
+          <figure class="face" style="--i:1"><img src="/img/search-730.webp" srcset="/img/search-730.webp 730w, /img/search.webp 1460w" sizes="(max-width:900px) 92vw, 780px" width="1460" height="960" loading="lazy" alt="Search results for songs, artists and albums."><figcaption>Search</figcaption></figure>
+          <figure class="face" style="--i:2"><img src="/img/player-730.webp" srcset="/img/player-730.webp 730w, /img/player.webp 1460w" sizes="(max-width:900px) 92vw, 780px" width="1460" height="960" loading="lazy" alt="Full-screen now playing view with large artwork and what plays next."><figcaption>Now playing</figcaption></figure>
+          <figure class="face" style="--i:3"><img src="/img/lyrics-730.webp" srcset="/img/lyrics-730.webp 730w, /img/lyrics.webp 1460w" sizes="(max-width:900px) 92vw, 780px" width="1460" height="960" loading="lazy" alt="Synced lyrics with the current line highlighted."><figcaption>Lyrics</figcaption></figure>
+          <figure class="face" style="--i:4"><img src="/img/queue-730.webp" srcset="/img/queue-730.webp 730w, /img/queue.webp 1460w" sizes="(max-width:900px) 92vw, 780px" width="1460" height="960" loading="lazy" alt="The queue panel listing the songs that play next."><figcaption>Queue</figcaption></figure>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="native" aria-labelledby="native-title">
-  <div>
-    <h2 id="native-title">Built for your PC, not a browser tab.</h2>
-    <p>NIGTUBE is written in Rust and draws its own interface, so it opens fast and stays light while it plays in the background. Sound goes through its own audio engine, which is where the equalizer lives.</p>
-    <img src="/img/equalizer.webp" width="596" height="458" loading="lazy" alt="The 10-band equalizer with preamp, bass, treble, stereo width and reverb controls." style="margin-top:32px;border-radius:12px;border:1px solid var(--line);width:min(100%,520px)">
+<section class="flow" aria-labelledby="flow-title">
+  <div class="flow-track" id="flow">
+    <div class="flow-pin">
+      <h2 id="flow-title">Flip through your library like a record crate.</h2>
+      <div class="shelf">
+        <ul id="shelf">
+        <li style="--cover:url(/img/covers/00.webp)" data-title="Velvet Static" data-artist="Night Bus Choir"><img src="/img/covers/00.webp" width="400" height="400" loading="lazy" alt="Velvet Static by Night Bus Choir"></li>
+        <li style="--cover:url(/img/covers/01.webp)" data-title="Paper Moons" data-artist="Ines Calloway"><img src="/img/covers/01.webp" width="400" height="400" loading="lazy" alt="Paper Moons by Ines Calloway"></li>
+        <li style="--cover:url(/img/covers/02.webp)" data-title="Low Tide Radio" data-artist="The Harbour Lights"><img src="/img/covers/02.webp" width="400" height="400" loading="lazy" alt="Low Tide Radio by The Harbour Lights"></li>
+        <li style="--cover:url(/img/covers/03.webp)" data-title="Chrome Hearts Club" data-artist="Kairo"><img src="/img/covers/03.webp" width="400" height="400" loading="lazy" alt="Chrome Hearts Club by Kairo"></li>
+        <li style="--cover:url(/img/covers/04.webp)" data-title="Slow Motion Summer" data-artist="Juniper Vale"><img src="/img/covers/04.webp" width="400" height="400" loading="lazy" alt="Slow Motion Summer by Juniper Vale"></li>
+        <li style="--cover:url(/img/covers/05.webp)" data-title="Northern Wires" data-artist="Halvard"><img src="/img/covers/05.webp" width="400" height="400" loading="lazy" alt="Northern Wires by Halvard"></li>
+        <li style="--cover:url(/img/covers/06.webp)" data-title="Afterglow FM" data-artist="Neon Saints"><img src="/img/covers/06.webp" width="400" height="400" loading="lazy" alt="Afterglow FM by Neon Saints"></li>
+        <li style="--cover:url(/img/covers/07.webp)" data-title="Soft Machinery" data-artist="Ada Okafor"><img src="/img/covers/07.webp" width="400" height="400" loading="lazy" alt="Soft Machinery by Ada Okafor"></li>
+        <li style="--cover:url(/img/covers/08.webp)" data-title="Glass Garden" data-artist="Mira Lune"><img src="/img/covers/08.webp" width="400" height="400" loading="lazy" alt="Glass Garden by Mira Lune"></li>
+        <li style="--cover:url(/img/covers/09.webp)" data-title="Concrete Bloom" data-artist="District Nine Strings"><img src="/img/covers/09.webp" width="400" height="400" loading="lazy" alt="Concrete Bloom by District Nine Strings"></li>
+        <li style="--cover:url(/img/covers/10.webp)" data-title="Midnight Arcade" data-artist="Pixel Prince"><img src="/img/covers/10.webp" width="400" height="400" loading="lazy" alt="Midnight Arcade by Pixel Prince"></li>
+        <li style="--cover:url(/img/covers/11.webp)" data-title="Honey &amp; Smoke" data-artist="The Amber Room"><img src="/img/covers/11.webp" width="400" height="400" loading="lazy" alt="Honey &amp; Smoke by The Amber Room"></li>
+        <li style="--cover:url(/img/covers/12.webp)" data-title="Static Bloom" data-artist="Yuna Hart"><img src="/img/covers/12.webp" width="400" height="400" loading="lazy" alt="Static Bloom by Yuna Hart"></li>
+        <li style="--cover:url(/img/covers/13.webp)" data-title="Blue Hour" data-artist="Elias Fenn"><img src="/img/covers/13.webp" width="400" height="400" loading="lazy" alt="Blue Hour by Elias Fenn"></li>
+        <li style="--cover:url(/img/covers/14.webp)" data-title="Rooftop Weather" data-artist="Calla &amp; The Kites"><img src="/img/covers/14.webp" width="400" height="400" loading="lazy" alt="Rooftop Weather by Calla &amp; The Kites"></li>
+        <li style="--cover:url(/img/covers/15.webp)" data-title="Satellite Hearts" data-artist="Orbit Club"><img src="/img/covers/15.webp" width="400" height="400" loading="lazy" alt="Satellite Hearts by Orbit Club"></li>
+        <li style="--cover:url(/img/covers/16.webp)" data-title="Empty Theatres" data-artist="Noor Haddad"><img src="/img/covers/16.webp" width="400" height="400" loading="lazy" alt="Empty Theatres by Noor Haddad"></li>
+        <li style="--cover:url(/img/covers/17.webp)" data-title="Pulse Lines" data-artist="Metro Ghosts"><img src="/img/covers/17.webp" width="400" height="400" loading="lazy" alt="Pulse Lines by Metro Ghosts"></li>
+        <li style="--cover:url(/img/covers/18.webp)" data-title="Fever Dream Tapes" data-artist="Sola"><img src="/img/covers/18.webp" width="400" height="400" loading="lazy" alt="Fever Dream Tapes by Sola"></li>
+        <li style="--cover:url(/img/covers/19.webp)" data-title="Cold Coffee Club" data-artist="Benny Arlo"><img src="/img/covers/19.webp" width="400" height="400" loading="lazy" alt="Cold Coffee Club by Benny Arlo"></li>
+        <li style="--cover:url(/img/covers/20.webp)" data-title="Wildflower Tapes" data-artist="Rosa Delgado"><img src="/img/covers/20.webp" width="400" height="400" loading="lazy" alt="Wildflower Tapes by Rosa Delgado"></li>
+        <li style="--cover:url(/img/covers/21.webp)" data-title="Tokyo After Rain" data-artist="Ren Ishida"><img src="/img/covers/21.webp" width="400" height="400" loading="lazy" alt="Tokyo After Rain by Ren Ishida"></li>
+        <li style="--cover:url(/img/covers/22.webp)" data-title="Gold Teeth Gospel" data-artist="Big Ezra"><img src="/img/covers/22.webp" width="400" height="400" loading="lazy" alt="Gold Teeth Gospel by Big Ezra"></li>
+        <li style="--cover:url(/img/covers/23.webp)" data-title="Lantern Season" data-artist="The Quiet Fires"><img src="/img/covers/23.webp" width="400" height="400" loading="lazy" alt="Lantern Season by The Quiet Fires"></li>
+        </ul>
+      </div>
+      <p class="flow-caption" id="flow-caption" aria-live="polite"><b>Afterglow FM</b><span>Neon Saints</span></p>
+    </div>
   </div>
+</section>
+
+<section class="details" aria-labelledby="details-title">
+  <h2 id="details-title">Built for your PC, not a browser tab.</h2>
+  <div class="eq" id="eq"><img src="/img/equalizer.webp" width="596" height="458" loading="lazy" alt="The 10-band equalizer with preamp, bass, treble, stereo width and reverb controls."></div>
   <dl class="facts">
-    <div><dt>Equalizer</dt><dd>Ten bands, bass and treble, stereo width, reverb, volume levelling and a peak limiter.</dd></div>
-    <div><dt>Downloads</dt><dd>Save any song as an MP3 to your Downloads folder, with progress and retry.</dd></div>
-    <div><dt>Media keys</dt><dd>Play, pause and skip from your keyboard or the Windows media overlay.</dd></div>
-    <div><dt>Your account</dt><dd>Sign-in stays on your PC, in Windows Credential Manager. There is no NIGTUBE server.</dd></div>
-    <div><dt>Open source parts</dt><dd>Streams are found with the open-source yt-dlp, included in the download.</dd></div>
+    <div><dt>A real equalizer</dt><dd>Ten bands, bass and treble, stereo width, reverb, volume levelling and a peak limiter, running in NIGTUBE's own audio engine.</dd></div>
+    <div><dt>Downloads</dt><dd>Save any song as an MP3 to your Downloads folder, with progress you can follow and retry if a connection drops.</dd></div>
+    <div><dt>Keys and overlay</dt><dd>Play, pause and skip from your keyboard's media keys or the Windows media overlay.</dd></div>
+    <div><dt>Private by design</dt><dd>Sign-in stays on your PC in Windows Credential Manager. There is no NIGTUBE server and nothing is sent to the developer.</dd></div>
   </dl>
 </section>
 
-<section class="install" id="install" aria-labelledby="install-title">
-  <h2 id="install-title">Install in a minute.</h2>
-  <ol class="steps">
-    <li><strong>Download the ZIP</strong><span>Get <code>NIGTUBE-Windows.zip</code> from the button below.</span></li>
-    <li><strong>Extract it</strong><span>Right-click the ZIP, choose Extract All, and pick a folder like Documents.</span></li>
-    <li><strong>Open NIGTUBE.exe</strong><span>Keep the <code>tools</code> folder and <code>WebView2Loader.dll</code> beside it.</span></li>
-  </ol>
-  <a class="download" href="https://github.com/ThrashVoid/NIGTUBE-Downloads/releases/latest/download/NIGTUBE-Windows.zip">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10 4.5v7H3zm8-1.2L21 3v8.5H11zM3 12.5h7v7l-7-1zm8 0h10V21l-10-1.4z"/></svg>
-    Download for Windows
-  </a>
-  <p class="fineprint">Older builds and release notes are on <a href="https://github.com/ThrashVoid/NIGTUBE-Downloads/releases">GitHub</a>.</p>
+<section class="final" id="download" aria-labelledby="download-title">
+  <div class="sleeve" id="sleeve" aria-hidden="true">
+    <div class="disc"><div class="label"><svg viewBox="0 0 512 512" aria-hidden="true"><g fill="currentColor"><rect x="142.3" y="130.6" width="53.2" height="250.9" rx="26.6"/><rect x="229.4" y="166.4" width="53.2" height="179.2" rx="26.6"/><rect x="316.4" y="202.2" width="53.2" height="107.5" rx="26.6"/></g></svg></div></div>
+    <div class="front"><strong>NIG<br>TUBE</strong><span>For Windows. Build 2026.12.11</span></div>
+  </div>
+  <div class="copy">
+    <h2 id="download-title">Take it home.</h2>
+    <p>Free for Windows 10 and 11. Download the ZIP, extract it, and open NIGTUBE.exe.</p>
+    <a class="get big" href="https://github.com/ThrashVoid/NIGTUBE-Downloads/releases/latest/download/NIGTUBE-Windows.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10 4.5v7H3zm8-1.2L21 3v8.5H11zM3 12.5h7v7l-7-1zm8 0h10V21l-10-1.4z"/></svg>Download for Windows</a>
+    <dl class="filemeta">
+      <dt>File</dt><dd>NIGTUBE-Windows.zip, 29.4 MB</dd>
+      <dt>Build</dt><dd>2026.12.11</dd>
+      <dt>SHA-256</dt><dd><code>3f82a35e61ef842eb1bcdd2b213e8228ba1b91557649730eed0f2e8ee7be6727</code></dd>
+    </dl>
+    <ol class="steps">
+      <li><span><strong>Extract the ZIP.</strong> Right-click it, choose Extract All, and pick a folder such as Documents.</span></li>
+      <li><span><strong>Open NIGTUBE.exe.</strong> Keep the <code>tools</code> folder and <code>WebView2Loader.dll</code> beside it.</span></li>
+      <li><span><strong>Connect your library.</strong> Use the account menu in the corner of the app.</span></li>
+    </ol>
+  </div>
 </section>
 
 <section class="notes" aria-label="Good to know">
@@ -119,7 +165,7 @@
   </div>
   <div>
     <h3>Early build</h3>
-    <p>NIGTUBE is in active development. Google sign-in shows an "unverified app" warning until Google finishes reviewing it; choose Advanced, then Go to NIGTUBE.</p>
+    <p>NIGTUBE is in active development. Windows may ask before opening a new app; choose More info, then Run anyway. Google sign-in shows an unverified-app warning until Google finishes its review; choose Advanced, then Go to NIGTUBE.</p>
   </div>
   <div>
     <h3>Independent project</h3>
@@ -132,11 +178,12 @@
   <ul>
     <li><a href="/privacy">Privacy Policy</a></li>
     <li><a href="/terms">Terms of Service</a></li>
-    <li><a href="https://github.com/ThrashVoid/NIGTUBE-Downloads/releases">Releases</a></li>
+    <li><a href="https://github.com/ThrashVoid/NIGTUBE-Downloads/releases">Older builds</a></li>
     <li><a href="https://github.com/ThrashVoid/NIGTUBE-Downloads/issues">Report a problem</a></li>
   </ul>
-  <p>&copy; ThrashVoid. YouTube and Google are trademarks of Google LLC.</p>
+  <p>&copy; ThrashVoid. Album covers, artists and songs shown in the app screenshots are invented for illustration. YouTube and Google are trademarks of Google LLC.</p>
 </footer>
+<script src="/lenis.min.js" defer></script>
 <script src="/motion.js" defer></script>
 </body>
 </html>
