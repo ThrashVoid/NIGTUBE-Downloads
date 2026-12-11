@@ -29,16 +29,10 @@
     p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
     return [...p.querySelectorAll('.w')];
   })();
-  const tour = $('tour'), drum = $('drum'), faces = [...drum.querySelectorAll('.face')];
-  const items = [...document.querySelectorAll('#tour-list li')], caption = $('tour-caption');
   const flow = $('flow'), covers = [...document.querySelectorAll('#shelf li')], flowCaption = $('flow-caption');
   const eq = $('eq'), sleeve = $('sleeve');
-  let step = -1, current = -1, spin = 0, last = performance.now();
+  let current = -1, spin = 0, last = performance.now();
 
-  function radius() {
-    const w = drum.getBoundingClientRect().width || 760;
-    drum.style.setProperty('--r', `${Math.round((w / 2) / Math.tan(Math.PI / 5) + 28)}px`);
-  }
 
   function frame(now) {
     const dt = Math.min(64, now - last); last = now;
@@ -64,21 +58,6 @@
     const lit = Math.round(s * words.length);
     words.forEach((w, i) => w.classList.toggle('lit', i < lit));
 
-    // Tour: hold on each screen, then turn the drum quickly to the next.
-    const q = span(tour) * (faces.length - 1);
-    const settled = Math.floor(q) + ease(clamp(((q % 1) - .3) / .45));
-    drum.style.setProperty('--turn', `${-settled * 72}deg`);
-    faces.forEach((f, i) => {
-      const d = Math.abs(settled - i);
-      f.style.setProperty('--lit', (1 - clamp(d) * .6).toFixed(3));
-      f.style.setProperty('--seen', (1 - clamp(d) * .92).toFixed(3));
-    });
-    const st = Math.round(q);
-    if (st !== step) {
-      step = st;
-      items.forEach((li, i) => li.classList.toggle('on', i === st));
-      caption.textContent = items[st].querySelector('p').textContent;
-    }
 
     // Cover flow: the centre sleeve faces you, the rest stand angled on the counter.
     const c = span(flow) * (covers.length - 1);
@@ -109,8 +88,6 @@
     requestAnimationFrame(frame);
   }
 
-  radius();
-  addEventListener('resize', radius);
   reduce.addEventListener('change', () => location.reload());
   requestAnimationFrame(frame);
 })();

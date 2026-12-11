@@ -89,26 +89,8 @@ a:hover{color:#fff}
 .statement .w.lit{color:var(--paper)}
 html:not(.motion) .statement .w{color:var(--paper)}
 
-/* ---------- Tour: a drum of screens ---------- */
-.tour{position:relative}
-.tour-track{height:520vh;position:relative}
-.tour-pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(240px,.75fr) 1.7fr;align-items:center;gap:clamp(20px,4vw,64px);padding:80px var(--edge) 32px;overflow:hidden}
-.tour h2,.flow h2,.final h2{font:800 clamp(2.6rem,6.4vw,6rem)/.9 var(--display);margin:0 0 28px;letter-spacing:-.005em}
-.tour-list{list-style:none;margin:0;padding:0}
-.tour-list li{padding:10px 0;color:var(--faint);transition:color .35s}
-.tour-list h3{font:600 clamp(1.15rem,1.6vw,1.45rem)/1.2 var(--body);margin:0}
-.tour-list p{margin:6px 0 0;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .4s;max-width:36ch;font-size:.98rem;color:var(--mute)}
-.tour-list li.on{color:var(--paper)}
-.tour-list li.on p{max-height:7em;opacity:1}
-.tour-caption{display:none;color:var(--mute);min-height:3.2em;margin:0;max-width:44ch}
-.turret{position:relative;height:min(64vh,580px);perspective:1700px;display:grid;place-items:center}
-.drum{position:relative;width:min(100%,780px);aspect-ratio:1460/960;transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1)) rotateY(var(--turn,0deg))}
-.face{position:absolute;inset:0;margin:0;border-radius:12px;overflow:hidden;border:1px solid #2a2725;background:#0a0b0e;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  transform:rotateY(calc(var(--i)*72deg)) translateZ(var(--r));opacity:var(--seen,1);box-shadow:30px 50px 70px -30px rgba(0,0,0,.95)}
-.face img{width:100%;height:100%;object-fit:cover;filter:brightness(var(--lit,1))}
-.face figcaption{display:none}
-
 /* ---------- Cover flow ---------- */
+.flow h2,.final h2{font:800 clamp(2.6rem,6.4vw,6rem)/.9 var(--display);margin:0 0 28px;letter-spacing:-.005em}
 .flow{position:relative}
 .flow-track{height:380vh}
 .flow-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:96px 0 40px}
@@ -181,13 +163,6 @@ footer.site p{margin:0;max-width:60ch}
 /* ---------- Without motion: a calm, complete page ---------- */
 html:not(.motion) .hero{height:auto}
 html:not(.motion) .hero-pin{position:relative;height:auto;min-height:100vh;padding:150px 0 140px}
-html:not(.motion) .tour-track,html:not(.motion) .flow-track{height:auto}
-html:not(.motion) .tour-pin{position:static;height:auto;display:block}
-html:not(.motion) .tour-list{display:none}
-html:not(.motion) .turret{height:auto;perspective:none;display:block}
-html:not(.motion) .drum{transform:none;width:100%;aspect-ratio:auto;display:grid;gap:28px;max-width:1000px;margin:0 auto}
-html:not(.motion) .face{position:relative;transform:none;inset:auto;opacity:1}
-html:not(.motion) .face figcaption{display:block;padding:12px 16px;background:#0f0e0d}
 html:not(.motion) .flow-pin{position:static;height:auto;display:block}
 html:not(.motion) .shelf{perspective:none;padding:20px var(--edge)}
 html:not(.motion) .shelf ul{width:auto;aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
@@ -202,14 +177,6 @@ html:not(.motion) .flow-caption{display:none}
   .spec{display:none}
   .dock .meta{min-width:0}
   .dock .meta span,.dock .track{display:none}
-  .tour-pin{grid-template-columns:1fr;align-content:center;gap:22px;padding-top:84px}
-  .tour h2{font-size:2.4rem;margin-bottom:12px}
-  .tour-list{display:flex;justify-content:space-between}
-  .tour-list li{padding:4px 0}
-  .tour-list h3{font-size:clamp(.85rem,3.6vw,1.05rem)}
-  .tour-list p{display:none}
-  .tour-caption{display:block}
-  .turret{height:42vh}
   .shelf ul{width:56vw}
   .details,.final,.notes{grid-template-columns:1fr}
   .details h2,.eq,.facts{grid-column:1/-1;grid-row:auto}
