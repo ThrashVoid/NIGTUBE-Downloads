@@ -4,6 +4,8 @@ A native Rust music player for Windows, with YouTube Music browsing, a playback 
 
 [**Download the latest Windows build**](https://github.com/ThrashVoid/NIGTUBE-Downloads/releases/latest)
 
+[**Visit the NIGTUBE website**](https://nigtube.vercel.app/)
+
 ## Install
 
 1. Open the latest release and download **NIGTUBE-Windows.zip** from Assets.
