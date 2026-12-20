@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.21",
+  "build": "2026.12.22",
   "url": "/download/NIGTUBE-Setup.exe",
-  "sha256": "bac72997675b5dcd1e1460bd1fa0c1f472ddeac98c0cf70789877d5c1a28043d",
-  "size": 26422329,
-  "notes": "Updates from inside the app: Settings → Updates, or the Update button in the toolbar."
+  "sha256": "fca34105c2ddd531754ecbfb6423b71b568209418ed4083b60196b026f269566",
+  "size": 26441430,
+  "notes": "Lyrics for many more songs: smarter matching with LRCLIB, and YouTube Music lyrics when you are signed in."
 }
