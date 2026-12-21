@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.23",
+  "build": "2026.12.24",
   "url": "/download/NIGTUBE-Setup.exe",
-  "sha256": "30a5c7a41df99ba0122400dac4e2d3513a5566760f7eafd0ddf1d1ad35cb241a",
-  "size": 26435415,
-  "notes": "Lyrics for even more songs: when only another cut of a song has lyrics, NIGTUBE shows its words."
+  "sha256": "f50ebda9394bec2099da4b61532f65215067a400e0c75ad6c29c407a8c99081d",
+  "size": 26441013,
+  "notes": "Lyrics for label and channel uploads too (T-Series, Sony Music, Coke Studio and more)."
 }
