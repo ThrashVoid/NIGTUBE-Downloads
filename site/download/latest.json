@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.24",
+  "build": "2026.12.25",
   "url": "/download/NIGTUBE-Setup.exe",
-  "sha256": "f50ebda9394bec2099da4b61532f65215067a400e0c75ad6c29c407a8c99081d",
-  "size": 26441013,
-  "notes": "Lyrics for label and channel uploads too (T-Series, Sony Music, Coke Studio and more)."
+  "sha256": "928eb401d7654923d6865d9252a253941d4b71f0e62c40a1ee40fae340201483",
+  "size": 26583355,
+  "notes": "Search and play without signing in, artist and album pages, radio, crossfade, sleep timer, mini player, keyboard shortcuts, and downloads with covers. NIGTUBE now opens where you left off."
 }
