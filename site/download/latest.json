@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.33",
+  "build": "2026.12.34",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "7d4225a27d2f7c94412f03bb360f67aa9f9cb4bc24cd2b21887a30cedc21a0f3",
-  "size": 27646669,
-  "notes": "Lyrics glow. Words light up in the song's colour as they are sung, and brighter where the singer leans on them. You can turn it off with Glow in Settings."
+  "sha256": "9fd7aa94bc47db2303148f19628534c536b33e970291cc0086042b262f796a92",
+  "size": 27992705,
+  "notes": "Cleaner lyrics. Letters are sharp at every size and glow softly as they are sung. New Plain style: white 3D letters with a white glow. Each song now gets a font and movements that suit it, with six new fonts. The lyrics menu fits small screens again."
 }
