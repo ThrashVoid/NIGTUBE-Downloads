@@ -1,13 +1,13 @@
-# NIGTUBE for Windows
+# SkewPlay for Windows
 
 A native Rust music player for Windows, with YouTube Music browsing, a playback queue, synced lyrics and native audio controls.
 
-[**Download the latest Windows build**](https://nigtube.vercel.app/download/NIGTUBE-Setup.exe)
+[**Download the latest Windows build**](https://skewplay.vercel.app/download/SkewPlay-Setup.exe)
 
 ## Install
 
-1. Download **NIGTUBE-Setup.exe** from [nigtube.vercel.app](https://nigtube.vercel.app/).
-2. Run it. It installs for your Windows account only and opens NIGTUBE.
+1. Download **SkewPlay-Setup.exe** from [skewplay.vercel.app](https://skewplay.vercel.app/).
+2. Run it. It installs for your Windows account only and opens SkewPlay.
 
 ## Requirements and build status
 

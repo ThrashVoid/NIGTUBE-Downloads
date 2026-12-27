@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/download/NIGTUBE-Setup.exe",
+      "source": "/download/SkewPlay-Setup.exe",
       "headers": [
         {
           "key": "Content-Type",
@@ -10,7 +10,7 @@
         },
         {
           "key": "Content-Disposition",
-          "value": "attachment; filename=\"NIGTUBE-Setup.exe\""
+          "value": "attachment; filename=\"SkewPlay-Setup.exe\""
         },
         {
           "key": "Cache-Control",
@@ -30,6 +30,13 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/download/NIGTUBE-Setup.exe",
+      "destination": "/download/SkewPlay-Setup.exe",
+      "permanent": false
     }
   ]
 }

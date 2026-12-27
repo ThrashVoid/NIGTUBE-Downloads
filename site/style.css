@@ -1,4 +1,4 @@
-/* NIGTUBE. Monumental type, the product in front of it, one light source,
+/* SkewPlay. Monumental type, the product in front of it, one light source,
    lots of empty space, and one living moment: the glass player dock. */
 @font-face{font-family:"Big Shoulders";src:url(/fonts/big-shoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url(/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -54,7 +54,7 @@ a:hover{color:#fff}
 .product .screen::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.14),transparent 38%)}
 .floor{position:absolute;left:8%;right:-4%;bottom:-16%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.95),transparent);transform:translateX(6%);opacity:var(--fo,1);filter:blur(6px);z-index:-1}
 .hero h1,.spec{opacity:var(--ho,1)}
-.hero h1{position:absolute;left:var(--edge);top:clamp(78px,13vh,120px);margin:0;max-width:22ch;font:500 clamp(1.15rem,1.7vw,1.5rem)/1.3 var(--body);letter-spacing:-.01em}
+.hero h1{position:absolute;left:var(--edge);top:clamp(78px,13vh,120px);margin:0;max-width:34ch;font:500 clamp(1.15rem,1.7vw,1.5rem)/1.3 var(--body);letter-spacing:-.01em}
 .hero h1 span{color:var(--mute)}
 .spec{position:absolute;margin:0}
 .spec.tr{right:var(--edge);top:clamp(78px,13vh,120px);text-align:right}

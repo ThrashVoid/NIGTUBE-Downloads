@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.28",
-  "url": "/download/NIGTUBE-Setup.exe",
-  "sha256": "0160540e2dd70e63009a41ec928ac290270e3c2e46d37511451493073f129170",
-  "size": 26890363,
-  "notes": "Lyrics are in time with the song again, with a new Sound delay slider for wireless headphones. Twelve moving lyrics styles in four typefaces, filling the whole view. The lock screen player now shows the line being sung."
+  "build": "2026.12.29",
+  "url": "/download/SkewPlay-Setup.exe",
+  "sha256": "4ae707e44849db7dbb7630472b59d43e08c21f6295712d6a5ac1559da129ba73",
+  "size": 26901349,
+  "notes": "NIGTUBE is now called SkewPlay. Your settings, history and sign-in stay as they are. Words no longer run off the edge in the Word clusters lyrics style."
 }
