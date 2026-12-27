@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.30",
+  "build": "2026.12.31",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "070875b2cdd69a41e2e92c83649ddbb2e56973815cc00238362c9af44561d24b",
-  "size": 26993824,
-  "notes": "Spotify is here. Open Spotify in the sidebar to connect your Premium account: your library, playlists and search, played through Spotify's own player, up to lossless. A short guide in the app shows the setup, which you do once."
+  "sha256": "7ad33172a8d440f3c5df958dd7e93bb341e2c4ec23bdb28fb9ff9dfd337495ce",
+  "size": 27633535,
+  "notes": "Lyrics, reworked. They follow each word where a source has word timings, show every language and script, and take their colours from the song's cover. Held words stretch and stressed words swell. In full screen, click anywhere to pause. New in Settings: censor swear words in lyrics, and hide explicit songs."
 }
