@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.31",
+  "build": "2026.12.32",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "7ad33172a8d440f3c5df958dd7e93bb341e2c4ec23bdb28fb9ff9dfd337495ce",
-  "size": 27633535,
-  "notes": "Lyrics, reworked. They follow each word where a source has word timings, show every language and script, and take their colours from the song's cover. Held words stretch and stressed words swell. In full screen, click anywhere to pause. New in Settings: censor swear words in lyrics, and hide explicit songs."
+  "sha256": "037bcee9b4f67ea2e950a9d05beedcd52ba3ef9d70d472bbf3c32b93c00e8712",
+  "size": 27645840,
+  "notes": "3D lyrics. Letters have sides, light and a shadow, and leave a motion blur behind them as they move, while staying exactly on time. Stressed words no longer just zoom: the letters rise, glow and get heavier as the voice passes through them. You can turn 3D letters off in Settings."
 }
