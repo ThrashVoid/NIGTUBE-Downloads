@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.25",
+  "build": "2026.12.27",
   "url": "/download/NIGTUBE-Setup.exe",
-  "sha256": "928eb401d7654923d6865d9252a253941d4b71f0e62c40a1ee40fae340201483",
-  "size": 26583355,
-  "notes": "Search and play without signing in, artist and album pages, radio, crossfade, sleep timer, mini player, keyboard shortcuts, and downloads with covers. NIGTUBE now opens where you left off."
+  "sha256": "5717d41f58acad995980c8a51a35dcceeb82f23a92a80c8f810cdf2975048eaa",
+  "size": 26703854,
+  "notes": "Lyrics translation, Discord status and Last.fm. Play music files from any folder on your PC, change the playback speed, edit playlists, save albums and follow artists. Songs start faster, and NIGTUBE can keep playing in the background."
 }
