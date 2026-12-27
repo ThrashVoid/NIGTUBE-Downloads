@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.29",
+  "build": "2026.12.30",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "6f2bcc39e44580de127d60d1763f2e67526b94479e5ed0bcb8f7a4f2c8d7610c",
-  "size": 26892006,
-  "notes": "NIGTUBE is now called SkewPlay. Your settings, history and sign-in stay as they are. Words no longer run off the edge in the Word clusters lyrics style, and Audio & effects shows the whole equalizer."
+  "sha256": "070875b2cdd69a41e2e92c83649ddbb2e56973815cc00238362c9af44561d24b",
+  "size": 26993824,
+  "notes": "Spotify is here. Open Spotify in the sidebar to connect your Premium account: your library, playlists and search, played through Spotify's own player, up to lossless. A short guide in the app shows the setup, which you do once."
 }

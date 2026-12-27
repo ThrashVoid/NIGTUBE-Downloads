@@ -26,7 +26,7 @@
 <div class="notice"><strong>In short:</strong> SkewPlay is a desktop app that runs on your PC. There is no SkewPlay server. The developer does not receive, collect, store, sell or share your data, including any data from your Google account.</div>
 
 <h2 id="about">1. About SkewPlay</h2>
-<p>SkewPlay is a native Windows music player (the "app"). It is an independent project and is not affiliated with, endorsed by, or sponsored by Google or YouTube. This policy explains what the app does with information on your device and which third-party services it contacts directly.</p>
+<p>SkewPlay is a native Windows music player (the "app"). It is an independent project and is not affiliated with, endorsed by, or sponsored by Google, YouTube or Spotify. This policy explains what the app does with information on your device and which third-party services it contacts directly.</p>
 
 <h2 id="no-server">2. No developer server; no data collection</h2>
 <p>The app runs locally. It has no SkewPlay backend, account system, analytics, advertising or telemetry. The developer does not receive, collect, store, sell, rent or share any information about you or your use of the app. This website sets no cookies and uses no analytics, trackers or external fonts.</p>
@@ -60,6 +60,8 @@
 <tr><td>Home cache</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust\home-cache.json</code></td><td>Profile display name (no email address), shelf titles, track IDs, titles, artists and artwork URLs, and a hash of non-secret session identifiers. No cookies, headers or tokens. Expires after 7 days and is deleted on Disconnect, account switch or sign-out.</td></tr>
 <tr><td>Preferences, audio settings, download history, staging and playback cache</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust</code></td><td>App settings, such as output device and equalizer, and temporary files</td></tr>
 <tr><td>Translation, Last.fm keys and Last.fm session</td><td>Windows Credential Manager</td><td>The keys you typed in and the session Last.fm returns, only if you use those features</td></tr>
+<tr><td>Spotify sign-in and Soloist key</td><td>Windows Credential Manager</td><td>The sign-in Spotify returns and the player key you pasted, only if you connect Spotify</td></tr>
+<tr><td>Spotify's player</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust</code></td><td>Your Spotify Client ID, the chosen quality, and Spotify's Soloist player with its own sign-in and settings</td></tr>
 <tr><td>Songs waiting for Last.fm</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust\lastfm-waiting.json</code></td><td>Songs you played while offline, until they are sent</td></tr>
 <tr><td>Downloaded songs</td><td>Windows Downloads folder, or the folder you chose</td><td>Audio files you chose to download</td></tr>
 </tbody></table>
@@ -71,6 +73,7 @@
 <li><strong>Google and YouTube</strong> (accounts.google.com, oauth2.googleapis.com, www.googleapis.com, www.youtube.com, i.ytimg.com, googlevideo.com): sign-in, YouTube Data API requests, thumbnails, and audio and video streams. Online playback uses the official YouTube embedded player, hosted inside your PC by the Microsoft Edge WebView2 runtime. That player is operated by YouTube and may set cookies or collect data under Google's policies. See the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</li>
 <li><strong>YouTube Music</strong> (music.youtube.com): browsing, search and recommendations and, if you sign in, your library. Likes, follows, saved albums and playlist changes you make in the app are sent to your YouTube Music account.</li>
 <li><strong>Google Cloud Translation</strong> (translation.googleapis.com): only if you turn on lyrics translation and add your own Google Cloud key. The app sends Google the song's lyrics, the language you chose and your key.</li>
+<li><strong>Spotify</strong> (accounts.spotify.com, api.spotify.com and Spotify's download and streaming servers): only if you connect your account. You sign in on Spotify's own page in your browser, and the app never sees your password. The app downloads Spotify's Soloist player from Spotify and runs it on your PC to play songs. Searches, likes, follows and playlist changes you make on the app's Spotify pages are sent to Spotify. See the <a href="https://www.spotify.com/legal/privacy-policy/">Spotify Privacy Policy</a>.</li>
 <li><strong>Discord</strong>: only if you turn it on. The app passes the song's title, artist, cover address and timing to the Discord app on your PC, which shows them on your Discord profile.</li>
 <li><strong>Last.fm</strong> (ws.audioscrobbler.com and www.last.fm): only if you connect your account. The app sends the title, artist, album and time of songs you play.</li>
 <li><strong>SkewPlay's website</strong> (skewplay.vercel.app, hosted by Vercel): the app reads one small file there at start and every six hours to see if a new version is out, and downloads the update from there when you choose to install it. You can turn the check off in Settings.</li>
@@ -108,7 +111,7 @@
     <li><a href="/terms">Terms of Service</a></li>
     <li><a href="https://github.com/ThrashVoid/NIGTUBE-Downloads/issues">Report a problem</a></li>
   </ul>
-  <p>&copy; ThrashVoid. SkewPlay is not affiliated with, endorsed by, or sponsored by Google or YouTube. YouTube and Google are trademarks of Google LLC.</p>
+  <p>&copy; ThrashVoid. SkewPlay is not affiliated with, endorsed by, or sponsored by Google, YouTube or Spotify. YouTube and Google are trademarks of Google LLC. Spotify is a trademark of Spotify AB.</p>
 </footer>
 </body>
 </html>
