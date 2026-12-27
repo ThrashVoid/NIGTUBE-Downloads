@@ -1,0 +1,66 @@
+name: Try the installer on Windows
+# Installs the last NIGTUBE, updates it to the SkewPlay setup in this branch, opens the app and
+# removes it again. Look at the picture it leaves before publishing.
+on:
+  push:
+    paths: ["site/download/**", ".github/workflows/windows.yml"]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 20 }
+      - name: Software OpenGL (this machine has no graphics card)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download --repo pal1000/mesa-dist-win --pattern "mesa3d-*-release-msvc.7z" --output mesa.7z
+          7z x mesa.7z -omesa x64/opengl32.dll x64/libgallium_wgl.dll | Select-Object -Last 3
+      - name: Install the last NIGTUBE
+        run: |
+          cmd /c "git show 8425fec:site/download/NIGTUBE-Setup.exe > old.exe"
+          Start-Process .\old.exe /S -Wait
+          Get-Process nigtube -ErrorAction SilentlyContinue | Format-Table Name, Id
+          if (!(Test-Path "$env:LOCALAPPDATA\Programs\NIGTUBE\NIGTUBE.exe")) { throw "NIGTUBE wasn't installed" }
+      - name: Update to SkewPlay
+        run: |
+          Start-Process .\site\download\SkewPlay-Setup.exe /S -Wait
+          Start-Sleep 5
+          $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
+          "Installed in $dir"
+          Get-ChildItem $dir | Format-Table Name, Length
+          if (!(Test-Path "$dir\SkewPlay.exe")) { throw "SkewPlay wasn't installed" }
+          if (Test-Path "$env:LOCALAPPDATA\Programs\NIGTUBE\NIGTUBE.exe") { throw "NIGTUBE is still there" }
+          Get-Process skewplay -ErrorAction SilentlyContinue | Stop-Process -Force
+          Copy-Item mesa\x64\*.dll $dir
+      - name: Open it
+        run: |
+          $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
+          $env:GALLIUM_DRIVER = "llvmpipe"
+          $app = Start-Process "$dir\SkewPlay.exe" -PassThru
+          Start-Sleep 25
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$pwd\screen.png")
+          $app.Refresh()
+          "Exited: $($app.HasExited)  code: $($app.ExitCode)  window: '$($app.MainWindowTitle)'  memory: $([int]($app.WorkingSet64 / 1MB)) MB"
+          Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application Error'} -MaxEvents 5 -ErrorAction SilentlyContinue | Format-List Message
+          if ($app.HasExited) { throw "SkewPlay closed by itself" }
+          if (!$app.MainWindowTitle) { throw "SkewPlay shows no window" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screen, path: screen.png }
+      - name: Remove it
+        run: |
+          Get-Process skewplay -ErrorAction SilentlyContinue | Stop-Process -Force
+          $k = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay
+          Start-Process "$($k.InstallLocation)\Uninstall SkewPlay.exe" /S -Wait
+          Start-Sleep 5
+          if (Test-Path "$($k.InstallLocation)\SkewPlay.exe") { throw "SkewPlay is still there" }
