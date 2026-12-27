@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.32",
+  "build": "2026.12.33",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "037bcee9b4f67ea2e950a9d05beedcd52ba3ef9d70d472bbf3c32b93c00e8712",
-  "size": 27645840,
-  "notes": "3D lyrics. Letters have sides, light and a shadow, and leave a motion blur behind them as they move, while staying exactly on time. Stressed words no longer just zoom: the letters rise, glow and get heavier as the voice passes through them. You can turn 3D letters off in Settings."
+  "sha256": "7d4225a27d2f7c94412f03bb360f67aa9f9cb4bc24cd2b21887a30cedc21a0f3",
+  "size": 27646669,
+  "notes": "Lyrics glow. Words light up in the song's colour as they are sung, and brighter where the singer leans on them. You can turn it off with Glow in Settings."
 }
