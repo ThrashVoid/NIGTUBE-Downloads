@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.27",
+  "build": "2026.12.28",
   "url": "/download/NIGTUBE-Setup.exe",
-  "sha256": "5717d41f58acad995980c8a51a35dcceeb82f23a92a80c8f810cdf2975048eaa",
-  "size": 26703854,
-  "notes": "Lyrics translation, Discord status and Last.fm. Play music files from any folder on your PC, change the playback speed, edit playlists, save albums and follow artists. Songs start faster, and NIGTUBE can keep playing in the background."
+  "sha256": "0160540e2dd70e63009a41ec928ac290270e3c2e46d37511451493073f129170",
+  "size": 26890363,
+  "notes": "Lyrics are in time with the song again, with a new Sound delay slider for wireless headphones. Twelve moving lyrics styles in four typefaces, filling the whole view. The lock screen player now shows the line being sung."
 }
