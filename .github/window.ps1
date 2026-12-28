@@ -7,6 +7,8 @@ using System; using System.Collections.Generic; using System.Drawing; using Syst
 public static class W {
   [StructLayout(LayoutKind.Sequential)] public struct R { public int L, T, Rt, B; public override string ToString() { return L + "," + T + " " + (Rt - L) + "x" + (B - T); } }
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out R r);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string t);
+  public static IntPtr Main() { return FindWindow("Window Class", "SkewPlay"); }
   [DllImport("user32.dll")] public static extern bool IsZoomed(IntPtr h);
   [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
   [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
@@ -40,8 +42,8 @@ $bad = @()
 function Check($what, $ok, $seen) { "$(if ($ok) { 'ok  ' } else { 'FAIL' }) $what ($seen)"; if (!$ok) { $script:bad += $what } }
 function Open {
   $script:app = Start-Process $Exe -PassThru
-  foreach ($i in 1..60) { Start-Sleep -Milliseconds 500; $script:app.Refresh(); if ($script:app.MainWindowHandle -ne 0 -and [W]::IsWindowVisible($script:app.MainWindowHandle)) { break } }
-  Start-Sleep 5; $script:h = $script:app.MainWindowHandle
+  foreach ($i in 1..60) { Start-Sleep -Milliseconds 500; if ([W]::Main() -ne [IntPtr]::Zero -and [W]::IsWindowVisible([W]::Main())) { break } }
+  Start-Sleep 5; $script:h = [W]::Main()
 }
 function Leave { Stop-Process $script:app -Force; $script:app.WaitForExit(); Start-Sleep 1 }
 
