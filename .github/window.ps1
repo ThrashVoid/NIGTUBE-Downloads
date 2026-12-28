@@ -2,7 +2,7 @@
 # was, and goes in and out of full screen without a title bar of an older Windows showing.
 param([string]$Exe, [switch]$OnlyWatch)
 $ErrorActionPreference = "Stop"
-Add-Type -ReferencedAssemblies System.Drawing, System.Drawing.Common, System.Drawing.Primitives, System.Collections, System.Runtime -TypeDefinition @'
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
 using System; using System.Collections.Generic; using System.Drawing; using System.Drawing.Imaging; using System.Runtime.InteropServices; using System.Diagnostics; using System.Threading;
 public static class W {
   [StructLayout(LayoutKind.Sequential)] public struct R { public int L, T, Rt, B; public override string ToString() { return L + "," + T + " " + (Rt - L) + "x" + (B - T); } }

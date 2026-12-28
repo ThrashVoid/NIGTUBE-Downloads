@@ -58,7 +58,7 @@ jobs:
         run: |
           $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
           $env:GALLIUM_DRIVER = "llvmpipe"
-          ./.github/window.ps1 "$dir\SkewPlay.exe"
+          powershell -ExecutionPolicy Bypass -File .github/window.ps1 "$dir\SkewPlay.exe"
       - name: The window of the version before, to compare
         if: always()
         run: |
@@ -66,7 +66,7 @@ jobs:
           7z x before.exe -obefore | Select-Object -Last 1
           Copy-Item mesa\x64\*.dll before
           $env:GALLIUM_DRIVER = "llvmpipe"
-          ./.github/window.ps1 "$pwd\before\SkewPlay.exe" -OnlyWatch
+          powershell -ExecutionPolicy Bypass -File .github/window.ps1 "$pwd\before\SkewPlay.exe" -OnlyWatch
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screen, path: screen.png }
