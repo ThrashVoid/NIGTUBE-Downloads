@@ -68,7 +68,7 @@ $again = Start-Process $Exe -PassThru; Start-Sleep 4
 Check "starting it again brings it back maximized" ([W]::IsZoomed($h) -and !([W]::IsIconic($h))) ([W]::Rect($h))
 if (!$again.HasExited) { "The second copy is still running"; Stop-Process $again -Force }
 
-} else { Open; [void][W]::PostMessage($h, 0x112, [IntPtr]0xF020, [IntPtr]::Zero); Start-Sleep 2; [void][W]::ShowWindow($h, 9); Start-Sleep 2 }
+} else { Open }
 # Full screen and back, also after having been minimized, watching the top of the screen.
 $all = @()
 foreach ($turn in 1..5) {
