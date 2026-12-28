@@ -77,6 +77,8 @@ foreach ($turn in 1..5) {
   $r = [W]::Rect($h)
   Check "full screen $turn covers the screen, without a title bar" ($r.L -eq 0 -and $r.T -eq 0 -and $r.Rt -eq $screen.Bounds.Width -and $r.B -eq $screen.Bounds.Height -and !([W]::Caption($h))) $r
   $all += , @("out $turn", [W]::Watch($screen.Bounds.Width, 1500, 0x7A))
+  $top = [W]::Watch($screen.Bounds.Width, 50, 0)[0].GetPixel(500, 10)
+  Check "back $turn the title bar can be seen" ($top.R -gt 200 -and $top.G -gt 200 -and $top.B -gt 200) $top
   Check "back $turn it is maximized with its title bar" ([W]::IsZoomed($h) -and [W]::Caption($h)) ([W]::Rect($h))
 }
 Leave
@@ -99,6 +101,9 @@ $rows = ($all | ForEach-Object { $_[1].Count } | Measure-Object -Sum).Sum
 $sheet = New-Object System.Drawing.Bitmap $screen.Bounds.Width, ($rows * 46)
 $g = [System.Drawing.Graphics]::FromImage($sheet); $g.Clear([System.Drawing.Color]::Magenta); $y = 0
 $n = 0
+$old = 0
+foreach ($one in $all) { foreach ($b in $one[1]) { foreach ($at in 6, 10, 14) { $c = $b.GetPixel(500, $at); if ($c.B -gt 180 -and $c.B - $c.R -gt 25) { $old++; break } } } }
+Check "no title bar of an older Windows" ($old -eq 0) "$old pictures with one"
 foreach ($one in $all) { "$($one[0]): $($one[1].Count) pictures, from row $n"; foreach ($b in $one[1]) { $g.DrawImage($b, 0, $y); $y += 46; $n++ } }
 $sheet.Save("$pwd\frames.png")
 $small = New-Object System.Drawing.Bitmap $sheet, ([int]($sheet.Width)), $sheet.Height
