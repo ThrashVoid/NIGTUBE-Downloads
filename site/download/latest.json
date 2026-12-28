@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.38",
+  "build": "2026.12.39",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "998d54bb65a8555356f770d378a88665a3e6ab35e9569dc0a2a640adb2c1d13d",
-  "size": 28103063,
-  "notes": "Fixes the title bar that stayed away after full screen in 2026.12.37. Also new: leaving full-screen lyrics no longer pauses the song, Mosaic's top bar works in full screen, the dock hides by itself in lyrics, scrolling is faster and smoother, lyrics are translated for free into 43 languages, and the window opens the way you left it."
+  "sha256": "bb96f117584f4e9ce4a45bcafa4f42380b370a7060edd087cf91a26e4e8bdffd",
+  "size": 28111939,
+  "notes": "No flash of an old Windows title bar on the way into full screen, and the title bar comes back afterwards. New today: leaving full-screen lyrics no longer pauses the song, Mosaic's top bar works in full screen, the dock hides by itself in lyrics, scrolling is faster and smoother, lyrics are translated for free into 43 languages, and the window opens the way you left it."
 }
