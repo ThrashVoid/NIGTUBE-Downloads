@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.34",
+  "build": "2026.12.35",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "9fd7aa94bc47db2303148f19628534c536b33e970291cc0086042b262f796a92",
-  "size": 27992705,
-  "notes": "Cleaner lyrics. Letters are sharp at every size and glow softly as they are sung. New Plain style: white 3D letters with a white glow. Each song now gets a font and movements that suit it, with six new fonts. The lyrics menu fits small screens again."
+  "sha256": "c29f1a1bcd9cb201c7bc3868a9f2fa7b2440ad9f7920a7233a6d427c7ed60757",
+  "size": 27984487,
+  "notes": "Clicking a search suggestion works again. Play and Pause now flow into each other, with a ring of light in the song's colour."
 }
