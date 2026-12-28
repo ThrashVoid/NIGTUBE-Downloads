@@ -65,7 +65,7 @@
       const d = i - c, a = Math.abs(d), side = Math.sign(d);
       const x = a < 1 ? d * 0.62 : side * (0.62 + (a - 1) * 0.2);
       const rot = -side * Math.min(1, a) * 62;
-      const z = a < 1 ? lerp(140, 0, a) : -a * 6;
+      const z = a < 1 ? lerp(0, -140, a) : -134 - a * 6; // never nearer than its drawn size, so never stretched
       li.style.transform = `translateX(${x * 100}%) translateZ(${z}px) rotateY(${rot}deg)`;
       li.style.zIndex = String(100 - Math.round(a * 2));
       li.style.opacity = a > 7 ? String(clamp(8 - a)) : '1';

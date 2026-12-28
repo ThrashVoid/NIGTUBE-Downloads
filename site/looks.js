@@ -2,6 +2,7 @@
 // cover by cover, starting from the song that plays. Without this script both pictures show.
 (() => {
   const section = document.getElementById('looks'), stage = document.getElementById('looks-stage');
+  const wallPicture = stage.querySelectorAll('img')[1];
   const buttons = [...section.querySelectorAll('button[data-look]')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   // The wall is seven covers wide; the last row is cut off by the window's edge.
@@ -40,6 +41,8 @@
       return section.classList.contains('mosaic') ? { opacity: 1, transform: 'none' } : { opacity: now.opacity, transform: now.transform };
     });
     running.forEach(animation => animation.cancel());
+    // The same file the picture itself uses on this screen.
+    tiles.style.setProperty('--wall', `url("${wallPicture.currentSrc || wallPicture.src}")`);
     section.classList.remove('mosaic');
     const away = { opacity: 0, transform: 'scale(.72)' };
     running = cells.map(({ cell, away: distance }, index) => cell.animate(

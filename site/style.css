@@ -46,12 +46,16 @@ a:hover{color:#fff}
 .hero-pin{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;display:grid;place-items:center}
 .wordmark{position:absolute;left:0;right:0;top:41%;margin:0;transform:translateY(-54%) scale(var(--wm-s,1));opacity:var(--wm-o,1);
   font:800 25.4vw/.8 var(--display);letter-spacing:-.012em;text-align:center;white-space:nowrap;color:var(--paper);user-select:none}
-.product{position:relative;z-index:2;width:min(44vw,760px);margin-top:24vh;perspective:1800px}
-.product .float{transform:translateY(var(--py,0px)) rotateX(var(--rx,10deg)) rotateY(var(--ry,-16deg)) rotateZ(var(--rz,1.5deg)) scale(var(--ps,1));transform-style:preserve-3d;will-change:transform}
-.product .screen{border-radius:12px;overflow:hidden;border:1px solid #2a2725;
+/* The window is laid out at the largest size it reaches while scrolling and shown scaled down:
+   a browser draws a layer once and stretches that drawing, so growing it would blur it. */
+.product{--big:1;position:relative;z-index:2;width:min(44vw,760px);aspect-ratio:8/5;margin-top:24vh;perspective:1800px}
+.motion .product{--big:1.9}
+.product .float{position:absolute;inset:calc((1 - var(--big))*50%);transform:translateY(var(--py,0px)) rotateX(var(--rx,10deg)) rotateY(var(--ry,-16deg)) rotateZ(var(--rz,1.5deg)) scale(calc(var(--ps,1)/var(--big)));transform-style:preserve-3d;will-change:transform}
+.product .screen{height:100%;border-radius:calc(12px*var(--big));overflow:hidden;border:1px solid #2a2725;
   /* one key light from the upper left: a long soft shadow falls down and right */
-  box-shadow:40px 60px 80px -30px rgba(0,0,0,.95),18px 28px 40px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
-.product .screen::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.14),transparent 38%)}
+  box-shadow:calc(40px*var(--big)) calc(60px*var(--big)) calc(80px*var(--big)) calc(-30px*var(--big)) rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08)}
+.product img{width:100%;height:100%}
+.product .screen::after{content:"";position:absolute;inset:0;border-radius:calc(12px*var(--big));pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.14),transparent 38%)}
 .floor{position:absolute;left:8%;right:-4%;bottom:-16%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.95),transparent);transform:translateX(6%);opacity:var(--fo,1);filter:blur(6px);z-index:-1}
 .hero h1,.spec{opacity:var(--ho,1)}
 .hero h1{position:absolute;left:var(--edge);top:clamp(78px,13vh,120px);margin:0;max-width:34ch;font:500 clamp(1.15rem,1.7vw,1.5rem)/1.3 var(--body);letter-spacing:-.01em}
@@ -96,7 +100,7 @@ html:not(.motion) .statement .w{color:var(--paper)}
 .flow-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:96px 0 40px}
 .flow h2{padding:0 var(--edge);max-width:22ch;font-size:clamp(2.2rem,4.6vw,4.4rem)}
 .shelf{position:relative;perspective:1100px;display:grid;place-items:center}
-.shelf ul{list-style:none;margin:0;padding:0;position:relative;width:min(34vw,340px);aspect-ratio:1;transform-style:preserve-3d}
+.shelf ul{list-style:none;margin:0;padding:0;position:relative;width:min(39vw,390px);aspect-ratio:1;transform-style:preserve-3d}
 .shelf li{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .shelf img{width:100%;height:100%;border-radius:6px;box-shadow:0 30px 60px -25px rgba(0,0,0,1)}
 /* a reflection on the glossy floor, like a record shop counter */
@@ -116,17 +120,17 @@ html:not(.motion) .statement .w{color:var(--paper)}
 .looks-hint{margin:44px 0 0}
 .looks-stage{grid-column:4/13;position:relative;display:grid;gap:24px}
 .looks-stage img,.looks-stage .tiles{border-radius:12px;box-shadow:30px 50px 70px -30px rgba(0,0,0,.95)}
-.looks-stage img{width:100%;border:1px solid #2a2725}
+.looks-stage img{width:100%;height:auto;border:1px solid #2a2725}
 /* With the script the two pictures share one window. */
 .looks.live .look button{cursor:pointer}
 .looks.live .look:not(.on) button{color:#716a64}
 .looks.live .look:not(.on) button:hover{color:#a8a099}
 .looks.live .look:not(.on) p{opacity:.8}
-.looks.live .looks-stage>img{grid-area:1/1}
-.looks.live .looks-stage>img:nth-child(2){visibility:hidden}
-.looks.live.mosaic .looks-stage>img:nth-child(2){visibility:visible}
+.looks.live .looks-stage>picture{grid-area:1/1}
+.looks.live .looks-stage>picture:nth-child(2){visibility:hidden}
+.looks.live.mosaic .looks-stage>picture:nth-child(2){visibility:visible}
 .looks-stage .tiles{position:absolute;inset:0;overflow:hidden;pointer-events:none;box-shadow:none}
-.looks-stage .tiles i{position:absolute;background:url(/img/mosaic.webp) no-repeat;opacity:0;will-change:transform,opacity}
+.looks-stage .tiles i{position:absolute;background:var(--wall) no-repeat;opacity:0;will-change:transform,opacity}
 
 /* ---------- Details: Swiss grid, no cards ---------- */
 .details{padding:22vh var(--edge) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(16px,2vw,32px);grid-template-rows:auto 1fr}
@@ -195,11 +199,12 @@ html:not(.motion) .flow-caption{display:none}
 @media (max-width:900px){
   .wordmark{font-size:25.4vw;top:40%}
   .product{width:80vw;margin-top:26vh}
+  .motion .product{--big:1.12}
   .hero h1{top:76px}
   .spec{display:none}
   .dock .meta{min-width:0}
   .dock .meta span,.dock .track{display:none}
-  .shelf ul{width:56vw}
+  .shelf ul{width:64vw}
   .details,.final,.notes{grid-template-columns:1fr}
   .details{grid-template-rows:none}
   .details h2,.eq,.facts{grid-column:1/-1;grid-row:auto}
