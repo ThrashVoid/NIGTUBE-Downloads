@@ -3,13 +3,13 @@ name: Try the installer on Windows
 # removes it again. Look at the picture it leaves before publishing.
 on:
   push:
-    paths: ["site/download/**", ".github/workflows/windows.yml"]
+    paths: ["site/download/**", ".github/workflows/windows.yml", ".github/window.ps1"]
 permissions:
   contents: read
 jobs:
   try:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     defaults:
       run:
         shell: pwsh
@@ -54,6 +54,19 @@ jobs:
           Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application Error'} -MaxEvents 5 -ErrorAction SilentlyContinue | Format-List Message
           if ($app.HasExited) { throw "SkewPlay closed by itself" }
           if (!$app.MainWindowTitle) { throw "SkewPlay shows no window" }
+      - name: Its window
+        run: |
+          $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
+          $env:GALLIUM_DRIVER = "llvmpipe"
+          ./.github/window.ps1 "$dir\SkewPlay.exe"
+      - name: The window of the version before, to compare
+        if: always()
+        run: |
+          cmd /c "git show 0de83b6:site/download/SkewPlay-Setup.exe > before.exe"
+          7z x before.exe -obefore | Select-Object -Last 1
+          Copy-Item mesa\x64\*.dll before
+          $env:GALLIUM_DRIVER = "llvmpipe"
+          ./.github/window.ps1 "$pwd\before\SkewPlay.exe" -OnlyWatch
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screen, path: screen.png }

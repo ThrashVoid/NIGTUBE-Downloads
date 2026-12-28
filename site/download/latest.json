@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.36",
+  "build": "2026.12.37",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "79c52257314272c3363e810e559343c725a0e8b146c4dd942da409504ddb3914",
-  "size": 28103895,
-  "notes": "A new look, in two designs: Afterglow, one floating glass dock in the light of the cover, and Mosaic, a wall of covers. Switch in Settings or with Ctrl+B. The highlight now glides from button to button."
+  "sha256": "d716c0d558031342dc02a744c0160e7c8143b7ab7e6c4d480346477df709e19a",
+  "size": 28111956,
+  "notes": "Leaving full-screen lyrics no longer pauses the song, and Mosaic's top bar works in full screen. The dock hides by itself in lyrics. Faster, smoother scrolling. Lyrics are translated for free into 43 languages. The window opens the way you left it."
 }
