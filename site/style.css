@@ -106,6 +106,28 @@ html:not(.motion) .statement .w{color:var(--paper)}
 .flow-caption b{display:block;font-weight:600;font-size:1.15rem}
 .flow-caption span{color:var(--mute)}
 
+/* ---------- Looks: the app's two designs in one window ---------- */
+.looks{padding:20vh var(--edge) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(16px,2vw,32px);align-items:center}
+.looks h2{grid-column:1/-1;font:800 clamp(2.6rem,6.4vw,6rem)/.9 var(--display);margin:0 0 7vh}
+.looks-names{grid-column:1/4}
+.look{margin:0 0 30px}
+.look button{display:block;padding:0;border:0;background:none;color:var(--paper);font:800 clamp(2.4rem,4.4vw,4.2rem)/1 var(--display);text-align:left;transition:color .35s}
+.look p{margin:8px 0 0;color:var(--mute);max-width:30ch;transition:opacity .35s}
+.looks-hint{margin:44px 0 0}
+.looks-stage{grid-column:4/13;position:relative;display:grid;gap:24px}
+.looks-stage img,.looks-stage .tiles{border-radius:12px;box-shadow:30px 50px 70px -30px rgba(0,0,0,.95)}
+.looks-stage img{width:100%;border:1px solid #2a2725}
+/* With the script the two pictures share one window. */
+.looks.live .look button{cursor:pointer}
+.looks.live .look:not(.on) button{color:#716a64}
+.looks.live .look:not(.on) button:hover{color:#a8a099}
+.looks.live .look:not(.on) p{opacity:.8}
+.looks.live .looks-stage>img{grid-area:1/1}
+.looks.live .looks-stage>img:nth-child(2){visibility:hidden}
+.looks.live.mosaic .looks-stage>img:nth-child(2){visibility:visible}
+.looks-stage .tiles{position:absolute;inset:0;overflow:hidden;pointer-events:none;box-shadow:none}
+.looks-stage .tiles i{position:absolute;background:url(/img/mosaic.webp) no-repeat;opacity:0;will-change:transform,opacity}
+
 /* ---------- Details: Swiss grid, no cards ---------- */
 .details{padding:22vh var(--edge) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(16px,2vw,32px);grid-template-rows:auto 1fr}
 .details h2{grid-column:1/8;font:800 clamp(2.6rem,6.4vw,6rem)/.9 var(--display);margin:0 0 9vh}
@@ -182,6 +204,13 @@ html:not(.motion) .flow-caption{display:none}
   .details{grid-template-rows:none}
   .details h2,.eq,.facts{grid-column:1/-1;grid-row:auto}
   .eq{margin-bottom:48px}
+  .looks-names,.looks-stage{grid-column:1/-1}
+  .looks-names{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 28px}
+  .look{display:contents}
+  .look button{grid-row:1;min-height:48px}
+  .look p{grid-row:2;grid-column:1/-1}
+  .looks.live .look:not(.on) p{display:none}
+  .looks-hint{grid-column:1/-1;margin:14px 0 26px}
   .sleeve{width:62vw}
   .final .copy{margin-top:12px}
 }
