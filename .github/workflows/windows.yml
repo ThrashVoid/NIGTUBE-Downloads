@@ -15,7 +15,8 @@ jobs:
         shell: pwsh
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 20 }
+      - name: The two older versions to try
+        run: git fetch --depth 1 origin 8425feccd098e04eaa132dea2d641cb565744ba6 0de83b62c5c789cda4586df7e4845a78b18e3293
       - name: Software OpenGL (this machine has no graphics card)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
