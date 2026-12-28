@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.35",
+  "build": "2026.12.36",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "c29f1a1bcd9cb201c7bc3868a9f2fa7b2440ad9f7920a7233a6d427c7ed60757",
-  "size": 27984487,
-  "notes": "Clicking a search suggestion works again. Play and Pause now flow into each other, with a ring of light in the song's colour."
+  "sha256": "79c52257314272c3363e810e559343c725a0e8b146c4dd942da409504ddb3914",
+  "size": 28103895,
+  "notes": "A new look, in two designs: Afterglow, one floating glass dock in the light of the cover, and Mosaic, a wall of covers. Switch in Settings or with Ctrl+B. The highlight now glides from button to button."
 }
