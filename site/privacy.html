@@ -22,7 +22,7 @@
 </header>
 <main id="main" class="doc">
 <h1>Privacy Policy</h1>
-<p class="muted">Effective date: 28 December 2026. Developer: ThrashVoid.</p>
+<p class="muted">Effective date: 1 January 2027. Developer: ThrashVoid.</p>
 <div class="notice"><strong>In short:</strong> SkewPlay is a desktop app that runs on your PC. There is no SkewPlay server. The developer does not receive, collect, store, sell or share your data, including any data from your Google account.</div>
 
 <h2 id="about">1. About SkewPlay</h2>
@@ -63,6 +63,7 @@
 <tr><td>Spotify sign-in and Soloist key</td><td>Windows Credential Manager</td><td>The sign-in Spotify returns and the player key you pasted, only if you connect Spotify</td></tr>
 <tr><td>Spotify's player</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust</code></td><td>Your Spotify Client ID, the chosen quality, and Spotify's Soloist player with its own sign-in and settings</td></tr>
 <tr><td>Songs waiting for Last.fm</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust\lastfm-waiting.json</code></td><td>Songs you played while offline, until they are sent</td></tr>
+<tr><td>Listening stats, suggestions and searches</td><td><code>%LOCALAPPDATA%\NIGTUBE-Rust</code></td><td>What you played and when, for your stats, recap and For you page, and your recent searches. They are kept on your PC only; to find similar songs, the app asks YouTube Music about some of the songs you played.</td></tr>
 <tr><td>Downloaded songs</td><td>Windows Downloads folder, or the folder you chose</td><td>Audio files you chose to download</td></tr>
 </tbody></table>
 <p>You can delete these files at any time. Uninstalling the app (deleting its folder) and removing the entries above removes all local data.</p>
@@ -72,8 +73,11 @@
 <ul>
 <li><strong>Google and YouTube</strong> (accounts.google.com, oauth2.googleapis.com, www.googleapis.com, www.youtube.com, i.ytimg.com, googlevideo.com): sign-in, YouTube Data API requests, thumbnails, and audio and video streams. Online playback uses the official YouTube embedded player, hosted inside your PC by the Microsoft Edge WebView2 runtime. That player is operated by YouTube and may set cookies or collect data under Google's policies. See the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</li>
 <li><strong>YouTube Music</strong> (music.youtube.com): browsing, search and recommendations and, if you sign in, your library. The app also asks it for the timed lyrics of songs you play. Likes, follows, saved albums and playlist changes you make in the app are sent to your YouTube Music account.</li>
-<li><strong>Google Translate</strong> (translate.googleapis.com, or translation.googleapis.com with your own Google Cloud key): only if you turn on lyrics translation. The app sends Google the song's lyrics, the language you chose and, if you added one, your key.</li>
+<li><strong>Google Translate</strong> (translate.googleapis.com, or translation.googleapis.com with your own Google Cloud key): if you turn on lyrics translation, the app sends Google the song's lyrics, the language you chose and, if you added one, your key. Lyrics in other scripts are shown in English letters; the app does most of this on your PC, and sends Google only lines it can't read itself, such as Chinese, Japanese, Arabic, Hebrew and Thai. Choosing <strong>Native lyrics</strong> stops that.</li>
+<li><strong>Listen together</strong> (relay.n0.iroh.link, public relays run by the makers of iroh): only while you are in a room. Your app and your friends' apps talk through such a relay, encrypted from app to app, so the relay can't read what is said. The name you chose, the song, its place and the queue go to the people in the room. They don't see your IP address; the relay does.</li>
+<li><strong>Philips Hue</strong> (discovery.meethue.com): only if you turn on Hue lamps in Light sync, to find the bridge in your home. Lights themselves are controlled inside your own network.</li>
 <li><strong>Spotify</strong> (accounts.spotify.com, api.spotify.com and Spotify's download and streaming servers): only if you connect your account. You sign in on Spotify's own page in your browser, and the app never sees your password. The app downloads Spotify's Soloist player from Spotify and runs it on your PC to play songs. Searches, likes, follows and playlist changes you make on the app's Spotify pages are sent to Spotify. See the <a href="https://www.spotify.com/legal/privacy-policy/">Spotify Privacy Policy</a>.</li>
+<li><strong>Your phone</strong>: only if you turn on the phone remote. Your PC then shows a small page to phones on your home network that you let in with a code. Nothing of it passes through the internet.</li>
 <li><strong>Discord</strong>: only if you turn it on. The app passes the song's title, artist, cover address and timing to the Discord app on your PC, which shows them on your Discord profile.</li>
 <li><strong>Last.fm</strong> (ws.audioscrobbler.com and www.last.fm): only if you connect your account. The app sends the title, artist, album and time of songs you play.</li>
 <li><strong>SkewPlay's website</strong> (skewplay.vercel.app, hosted by Vercel): the app reads one small file there at start and every six hours to see if a new version is out, and downloads the update from there when you choose to install it. You can turn the check off in Settings.</li>
