@@ -1,0 +1,32 @@
+name: What SkewPlay uses on Windows
+# Memory and processor time of the published version against the setup in this branch.
+on:
+  push:
+    paths: [".github/workflows/weigh.yml", ".github/weigh.ps1"]
+permissions:
+  contents: read
+jobs:
+  weigh:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Software OpenGL (this machine has no graphics card)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download --repo pal1000/mesa-dist-win --pattern "mesa3d-*-release-msvc.7z" --output mesa.7z
+          7z x mesa.7z -omesa x64/opengl32.dll x64/libgallium_wgl.dll | Select-Object -Last 3
+      - name: The published setup
+        run: |
+          git fetch --depth 1 origin fabbffa350b7cb7995021b347f74cad46ef710b3
+          cmd /c "git show fabbffa350b7cb7995021b347f74cad46ef710b3:site/download/SkewPlay-Setup.exe > before.exe"
+      - name: Weigh them
+        run: powershell -ExecutionPolicy Bypass -File .github/weigh.ps1
+      - name: The shortcut that locks the PC with lyrics
+        if: always()
+        run: |
+          $env:GALLIUM_DRIVER = "llvmpipe"
+          powershell -ExecutionPolicy Bypass -File .github/saver.ps1 "$env:LOCALAPPDATA\Programs\SkewPlay\SkewPlay.exe" -Lock

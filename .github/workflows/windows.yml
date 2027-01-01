@@ -3,7 +3,7 @@ name: Try the installer on Windows
 # removes it again. Look at the picture it leaves before publishing.
 on:
   push:
-    paths: ["site/download/**", ".github/workflows/windows.yml", ".github/window.ps1", ".github/lock.ps1", ".github/anywhere.ps1", ".github/song.ps1"]
+    paths: ["site/download/**", ".github/workflows/windows.yml", ".github/window.ps1", ".github/lock.ps1", ".github/anywhere.ps1", ".github/song.ps1", ".github/saver.ps1"]
 permissions:
   contents: read
 jobs:
@@ -66,6 +66,12 @@ jobs:
           $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
           $env:GALLIUM_DRIVER = "llvmpipe"
           powershell -ExecutionPolicy Bypass -File .github/anywhere.ps1 "$dir\SkewPlay.exe"
+      - name: Full-screen lyrics on a resting PC
+        if: always()
+        run: |
+          $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
+          $env:GALLIUM_DRIVER = "llvmpipe"
+          powershell -ExecutionPolicy Bypass -File .github/saver.ps1 "$dir\SkewPlay.exe"
       - name: Words on the lock screen
         if: always()
         run: |
