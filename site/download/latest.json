@@ -1,7 +1,7 @@
 {
-  "build": "2026.12.40",
+  "build": "2027.01.01",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "73533f7a3f9b9fd5a360abdb720f96865db168b8567497934976b3c01c372c01",
-  "size": 28171930,
-  "notes": "The album cover now opens to the whole screen behind moving lyrics, drifts, ripples and moves with the beat, with light running around the edge. Four new lyrics styles: Constellation, Words and symbols, Fly through, and Wall of words. Living cover and Light around the edge can each be switched off in the lyrics settings."
+  "sha256": "5f447b330aaae8d8359855c1c365e974e1fab26bada83ec5e0ce1a6ef9004d1d",
+  "size": 28783509,
+  "notes": "SkewPlay 5.3.0. New: karaoke and practice mode, lyrics on the desktop and over borderless games, lyrics in Latin letters, shortcuts in any app, lyrics in the mini player, a wake-up timer, a phone remote, headphone presets, light sync, moving playlists between Spotify and YouTube Music, and alerts for new releases. Every lyrics style now fills the whole screen, fonts, colours and stress follow the song better, lyrics show on the lock screen, and 33 faults are fixed. Desktop lyrics, shortcuts, the phone remote and light sync stay off until you turn them on in Settings."
 }
