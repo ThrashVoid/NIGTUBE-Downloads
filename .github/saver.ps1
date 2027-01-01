@@ -28,6 +28,12 @@ $host1 = Start-Process powershell -PassThru -WindowStyle Hidden -ArgumentList '-
 $wall = Start-Process $Exe -ArgumentList "/w", (Get-Content "$dir\desk.txt") -PassThru; Start-Sleep 8; $wall.Refresh()
 "As a wallpaper: $(!$wall.HasExited), memory $([int]($wall.PrivateMemorySize64 / 1MB)) MB"; if ($wall.HasExited) { $bad += "the wallpaper closed by itself" }
 Picture "wallpaper"
+$h1 = [IntPtr][long](Get-Content "$dir\desk.txt")
+function Load($p) { $p.Refresh(); $a = $p.TotalProcessorTime.TotalSeconds; Start-Sleep 6; $p.Refresh(); [Math]::Round(($p.TotalProcessorTime.TotalSeconds - $a) / 6 * 100, 1) }
+"Processor while seen: $(Load $wall) % of a core"
+$null = [S]::ShowWindow($h1, 0); Start-Sleep 2; $l = Load $wall; "Processor while hidden: $l % of a core"; if ($l -gt 3) { $bad += "the hidden wallpaper uses $l %" }
+$null = [S]::ShowWindow($h1, 5); Start-Sleep 1; Picture "wallpaper-again"
+"Processor after that: $(Load $wall) % of a core"
 $host1 | Stop-Process -Force; Start-Sleep 3; "Ends with the window it was in: $($wall.HasExited)"; if (!$wall.HasExited) { $bad += "the wallpaper stayed"; $wall | Stop-Process -Force }
 if ($Lock) {
 Remove-Item "$pwd\saver-trace.txt" -ErrorAction SilentlyContinue
