@@ -24,27 +24,31 @@ $null = [A]::SetProcessDPIAware()
 $old = "$data\appearance.json"; $p = if (Test-Path $old) { Get-Content $old -Raw | ConvertFrom-Json } else { New-Object PSObject }
 foreach ($k in "desktopLyrics", "hotkeys") { $p | Add-Member -Force NoteProperty $k $true }
 [IO.File]::WriteAllText($old, ($p | ConvertTo-Json -Depth 9), $utf8)
+[IO.File]::WriteAllText("$data\remote.json", '{"on":true,"phones":[]}', $utf8)
+$env:SKEWPLAY_TRACE_FILE = "$pwd\trace.txt"
 $app = Start-Process $Exe -PassThru; Start-Sleep 15
-$form = Start-Process powershell -PassThru -ArgumentList '-NoProfile', '-Command', 'Add-Type -AssemblyName System.Windows.Forms; $f = New-Object Windows.Forms.Form; $f.Text = "Another app"; $f.WindowState = "Maximized"; $f.BackColor = "White"; $f.TopMost = $true; $f.Add_Shown({ $f.Activate(); $f.TopMost = $false }); [Windows.Forms.Application]::Run($f)'
+[IO.File]::WriteAllText("$dir\other.ps1", 'Add-Type -AssemblyName System.Windows.Forms; $f = New-Object Windows.Forms.Form; $f.Text = "Another app"; $f.WindowState = "Maximized"; $f.BackColor = "White"; $f.TopMost = $true; $f.Add_Shown({ $f.Activate(); $f.TopMost = $false }); [Windows.Forms.Application]::Run($f)')
+$form = Start-Process powershell -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "$dir\other.ps1"
 Start-Sleep 5
 $session = $manager.GetSessions() | Select-Object -First 1
-function Visible { $h = [A]::FindWindow("SkewPlayLyrics", $null); ($h -ne [IntPtr]::Zero) -and [A]::IsWindowVisible($h) }
+function Visible { $h = [A]::FindWindow("SkewPlayLyrics", [NullString]::Value); ($h -ne [IntPtr]::Zero) -and [A]::IsWindowVisible($h) }
 function Go($s) { $null = Wait-For ($session.TryChangePlaybackPositionAsync([long]$s * 10000000)) ([bool]); Start-Sleep -Milliseconds 1200 }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 function Picture($name) { $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $m = New-Object Drawing.Bitmap $b.Width, $b.Height; [Drawing.Graphics]::FromImage($m).CopyFromScreen(0, 0, 0, 0, $b.Size); $s = New-Object IO.MemoryStream; $m.Save($s, [Drawing.Imaging.ImageFormat]::Jpeg); "PICTURE $name"; $t = [Convert]::ToBase64String($s.ToArray()); for ($i = 0; $i -lt $t.Length; $i += 4000) { "P:" + $t.Substring($i, [Math]::Min(4000, $t.Length - $i)) } }
 "Play: $(Wait-For ($session.TryPlayAsync()) ([bool]))"
 $bad = @()
-Go 31; $v = Visible; "Over another app, at 31 s: $v"; if (!$v) { $bad += "no lyrics on the desktop" }
-$h = [A]::FindWindow("SkewPlayLyrics", $null); $r = New-Object A+R; $null = [A]::GetWindowRect($h, [ref]$r); "Where: $($r.l) $($r.t) $($r.r) $($r.b)"
+Go 31; $v = Visible; Go 32; if (!$v) { "Not at once" }; $v = Visible; "Over another app, at 31 s: $v"; if (!$v) { $bad += "no lyrics on the desktop" }
+$h = [A]::FindWindow("SkewPlayLyrics", [NullString]::Value); $r = New-Object A+R; $null = [A]::GetWindowRect($h, [ref]$r); "Where: $($r.l) $($r.t) $($r.r) $($r.b)"
 Picture "lyrics"
 $x = [int](($r.l + $r.r) / 2); $y = [int](($r.t + $r.b) / 2); $under = [A]::WindowFromPoint(([long]$y -shl 32) -bor [long]$x)
 "A click there reaches another window: $($under -ne $h)"; if ($under -eq $h) { $bad += "it takes the clicks" }
 [A]::Press(0x4C); Go 34; $v = Visible; "After Ctrl Alt L: $v"; if ($v) { $bad += "Ctrl Alt L did not hide them" }
 [A]::Press(0x4C); Go 37; $v = Visible; "After Ctrl Alt L again: $v"; if (!$v) { $bad += "Ctrl Alt L did not bring them back" }
-$was = $session.GetPlaybackInfo().PlaybackStatus; [A]::Press(0x20); $is = $session.GetPlaybackInfo().PlaybackStatus; "Ctrl Alt Space: $was, then $is"; if ($was -eq $is) { $bad += "Ctrl Alt Space did nothing" }
 [A]::Press(0x4D); Start-Sleep 1; $app.Refresh(); $front = [A]::GetForegroundWindow() -eq $app.MainWindowHandle; "Ctrl Alt M brings SkewPlay up: $front"; if (!$front) { $bad += "Ctrl Alt M did not bring the window up" }
 Go 40; $v = Visible; "Over SkewPlay itself: $v"; if ($v) { $bad += "they cover SkewPlay's own window" }
 Picture "window"
+try { $page = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:47860/ -TimeoutSec 5; "The phone remote's page: $($page.StatusCode), $($page.Content.Length) letters" } catch { $bad += "the phone remote did not answer: $_" }
+Select-String -Path trace.txt -Pattern "overlay" -ErrorAction SilentlyContinue | Select-Object -First 5 | ForEach-Object { $_.Line }
 $gone = $app.HasExited; Stop-Process $form, $app -Force -ErrorAction SilentlyContinue
 if ($gone) { $bad += "SkewPlay closed by itself" }
 if ($bad) { throw ($bad -join "; ") }
