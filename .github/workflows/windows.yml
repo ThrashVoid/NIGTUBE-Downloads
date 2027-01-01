@@ -3,7 +3,7 @@ name: Try the installer on Windows
 # removes it again. Look at the picture it leaves before publishing.
 on:
   push:
-    paths: ["site/download/**", ".github/workflows/windows.yml", ".github/window.ps1", ".github/lock.ps1"]
+    paths: ["site/download/**", ".github/workflows/windows.yml", ".github/window.ps1", ".github/lock.ps1", ".github/anywhere.ps1", ".github/song.ps1"]
 permissions:
   contents: read
 jobs:
@@ -60,20 +60,18 @@ jobs:
           $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
           $env:GALLIUM_DRIVER = "llvmpipe"
           powershell -ExecutionPolicy Bypass -File .github/window.ps1 "$dir\SkewPlay.exe"
+      - name: Lyrics on the desktop and shortcuts
+        if: always()
+        run: |
+          $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
+          $env:GALLIUM_DRIVER = "llvmpipe"
+          powershell -ExecutionPolicy Bypass -File .github/anywhere.ps1 "$dir\SkewPlay.exe"
       - name: Words on the lock screen
         if: always()
         run: |
           $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
           $env:GALLIUM_DRIVER = "llvmpipe"
           powershell -ExecutionPolicy Bypass -File .github/lock.ps1 "$dir\SkewPlay.exe"
-      - name: The window of the version before, to compare
-        if: always()
-        run: |
-          cmd /c "git show 0de83b6:site/download/SkewPlay-Setup.exe > before.exe"
-          7z x before.exe -obefore | Select-Object -Last 1
-          Copy-Item mesa\x64\*.dll before
-          $env:GALLIUM_DRIVER = "llvmpipe"
-          powershell -ExecutionPolicy Bypass -File .github/window.ps1 "$pwd\before\SkewPlay.exe" -OnlyWatch
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screen, path: screen.png }
