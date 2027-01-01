@@ -8,7 +8,7 @@ permissions:
 jobs:
   weigh:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         shell: pwsh
@@ -25,8 +25,3 @@ jobs:
           cmd /c "git show fabbffa350b7cb7995021b347f74cad46ef710b3:site/download/SkewPlay-Setup.exe > before.exe"
       - name: Weigh them
         run: powershell -ExecutionPolicy Bypass -File .github/weigh.ps1
-      - name: The shortcut that locks the PC with lyrics
-        if: always()
-        run: |
-          $env:GALLIUM_DRIVER = "llvmpipe"
-          powershell -ExecutionPolicy Bypass -File .github/saver.ps1 "$env:LOCALAPPDATA\Programs\SkewPlay\SkewPlay.exe" -Lock

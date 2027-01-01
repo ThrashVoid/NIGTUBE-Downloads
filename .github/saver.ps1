@@ -21,11 +21,25 @@ $rest = Start-Process $Exe -ArgumentList "/s" -PassThru; Start-Sleep 10; $rest.R
 Picture "saver"
 [S]::Move(); Start-Sleep 2; "Ends at a move of the mouse: $($rest.HasExited)"; if (!$rest.HasExited) { $bad += "a move of the mouse did not end it"; $rest | Stop-Process -Force }
 if ($app.HasExited) { $bad += "the player closed" }
+# As a wallpaper: in a window of another program, until that one closes.
+[IO.File]::WriteAllText("$dir\desk.ps1", 'Add-Type -AssemblyName System.Windows.Forms; $f = New-Object Windows.Forms.Form; $f.Text = "A desktop"; $f.Width = 900; $f.Height = 560; $f.TopMost = $true; $f.Add_Shown({ [IO.File]::WriteAllText("' + "$dir\desk.txt" + '", $f.Handle.ToString()) }); [Windows.Forms.Application]::Run($f)')
+$host1 = Start-Process powershell -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "$dir\desk.ps1"; Start-Sleep 5
+$wall = Start-Process $Exe -ArgumentList "/w", (Get-Content "$dir\desk.txt") -PassThru; Start-Sleep 8; $wall.Refresh()
+"As a wallpaper: $(!$wall.HasExited), memory $([int]($wall.PrivateMemorySize64 / 1MB)) MB"; if ($wall.HasExited) { $bad += "the wallpaper closed by itself" }
+Picture "wallpaper"
+$host1 | Stop-Process -Force; Start-Sleep 3; "Ends with the window it was in: $($wall.HasExited)"; if (!$wall.HasExited) { $bad += "the wallpaper stayed"; $wall | Stop-Process -Force }
 if ($Lock) {
+Remove-Item "$pwd\saver-trace.txt" -ErrorAction SilentlyContinue
+# Every program that starts or ends from here on, and with what code.
+Register-CimIndicationEvent -ClassName Win32_ProcessStartTrace -SourceIdentifier began; Register-CimIndicationEvent -ClassName Win32_ProcessStopTrace -SourceIdentifier ended; Start-Sleep 2
+"Pressed at $(Get-Date -Format HH:mm:ss.fff)"
 [S]::Press(0x4F)
 $came = $false; foreach ($i in 1..20) { Start-Sleep -Milliseconds 400; if ([S]::Running()) { $came = $true; break } }
 "Ctrl Alt O starts it through Windows: $came"; if (!$came) { $bad += "Windows did not start it" }
 Start-Sleep 6; "SkewPlay runs $(@(Get-Process skewplay).Count) times"; Picture "saver-locked"
+Get-Event | Where-Object { $_.SourceIdentifier -in "began", "ended" } | ForEach-Object { $n = $_.SourceEventArgs.NewEvent; "$($_.TimeGenerated.ToString('HH:mm:ss.fff')) $($_.SourceIdentifier) $($n.ProcessName) $($n.ProcessID) in session $($n.SessionID) from $($n.ParentProcessID) code $($n.ExitStatus)" }
+if (Test-Path "$data\crash.log") { "Crash log:"; Get-Content "$data\crash.log" -Tail 30 }
+Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application Error'} -MaxEvents 3 -ErrorAction SilentlyContinue | Format-List TimeCreated, Message
 Get-Content "$pwd\saver-trace.txt" -ErrorAction SilentlyContinue | Select-String "lock|overlay|hotkey" | Select-Object -First 10
 "Registry: " + ((Get-ItemProperty "HKCU:\Control Panel\Desktop").'SCRNSAVE.EXE')
 }

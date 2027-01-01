@@ -20,7 +20,7 @@ foreach ($version in "before", "after") {
   Get-Process skewplay -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
   [IO.File]::WriteAllText("$data\queue.json", $keep, $utf8); [IO.File]::WriteAllText("$data\last-played.json", $last, $utf8)
   $setup = if ($version -eq "before") { ".\before.exe" } else { "site\download\SkewPlay-Setup.exe" }
-  Start-Process $setup /S -Wait; Start-Sleep 4; Get-Process skewplay -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
+  $s1 = Start-Process $setup /S -PassThru; $null = $s1.WaitForExit(120000); Start-Sleep 4; Get-Process skewplay -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
   $home1 = "$env:LOCALAPPDATA\Programs\SkewPlay"; Copy-Item mesa\x64\*.dll $home1; $env:GALLIUM_DRIVER = "llvmpipe"
   $app = Start-Process "$home1\SkewPlay.exe" -PassThru; Start-Sleep 20; $app.Refresh(); $null = [K]::SetForegroundWindow($app.MainWindowHandle)
   Weigh "open"

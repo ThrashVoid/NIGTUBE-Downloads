@@ -44,6 +44,12 @@ $x = [int](($r.l + $r.r) / 2); $y = [int](($r.t + $r.b) / 2); $under = [A]::Wind
 "A click there reaches another window: $($under -ne $h)"; if ($under -eq $h) { $bad += "it takes the clicks" }
 [A]::Press(0x4C); Go 34; $v = Visible; "After Ctrl Alt L: $v"; if ($v) { $bad += "Ctrl Alt L did not hide them" }
 [A]::Press(0x4C); Go 37; $v = Visible; "After Ctrl Alt L again: $v"; if (!$v) { $bad += "Ctrl Alt L did not bring them back" }
+function Card { $h = [A]::FindWindow("SkewPlayCard", [NullString]::Value); ($h -ne [IntPtr]::Zero) -and [A]::IsWindowVisible($h) }
+$front = [A]::GetForegroundWindow()
+[A]::Press(0x47); $v = Card; "Ctrl Alt G shows the song's card: $v"; if (!$v) { $bad += "no card over another app" }
+Picture "card"
+$same = [A]::GetForegroundWindow() -eq $front; "The other app keeps the keys: $same"; if (!$same) { $bad += "the card takes the keys" }
+[A]::Press(0x47); Start-Sleep 1; $v = Card; "After Ctrl Alt G again: $v"; if ($v) { $bad += "the card stayed" }
 [A]::Press(0x4D); Start-Sleep 1; $app.Refresh(); $front = [A]::GetForegroundWindow() -eq $app.MainWindowHandle; "Ctrl Alt M brings SkewPlay up: $front"; if (!$front) { $bad += "Ctrl Alt M did not bring the window up" }
 Go 40; $v = Visible; "Over SkewPlay itself: $v"; if ($v) { $bad += "they cover SkewPlay's own window" }
 Picture "window"
