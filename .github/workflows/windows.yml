@@ -3,7 +3,7 @@ name: Try the installer on Windows
 # removes it again. Look at the picture it leaves before publishing.
 on:
   push:
-    paths: ["site/download/**", ".github/workflows/windows.yml", ".github/window.ps1"]
+    paths: ["site/download/**", ".github/workflows/windows.yml", ".github/window.ps1", ".github/lock.ps1"]
 permissions:
   contents: read
 jobs:
@@ -60,6 +60,12 @@ jobs:
           $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
           $env:GALLIUM_DRIVER = "llvmpipe"
           powershell -ExecutionPolicy Bypass -File .github/window.ps1 "$dir\SkewPlay.exe"
+      - name: Words on the lock screen
+        if: always()
+        run: |
+          $dir = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SkewPlay).InstallLocation
+          $env:GALLIUM_DRIVER = "llvmpipe"
+          powershell -ExecutionPolicy Bypass -File .github/lock.ps1 "$dir\SkewPlay.exe"
       - name: The window of the version before, to compare
         if: always()
         run: |
