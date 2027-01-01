@@ -5,6 +5,7 @@ Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; pu
   [DllImport("user32.dll")] static extern void keybd_event(byte k, byte s, uint f, UIntPtr x);
   [DllImport("user32.dll")] static extern void mouse_event(uint f, int x, int y, uint d, UIntPtr i);
   [DllImport("user32.dll")] static extern bool SystemParametersInfo(uint a, uint b, out bool c, uint d);
+  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);
   public static bool Running() { bool on; SystemParametersInfo(0x72, 0, out on, 0); return on; }
   public static void Move() { for (int i = 0; i < 6; i++) { mouse_event(1, 25, 15, 0, UIntPtr.Zero); System.Threading.Thread.Sleep(120); } }
   public static void Press(byte k) { foreach (byte b in new byte[]{0x11,0x12,k}) keybd_event(b,0,0,UIntPtr.Zero); System.Threading.Thread.Sleep(60); foreach (byte b in new byte[]{k,0x12,0x11}) keybd_event(b,0,2,UIntPtr.Zero); } }'
@@ -23,7 +24,7 @@ Picture "saver"
 if ($app.HasExited) { $bad += "the player closed" }
 # As a wallpaper: in a window of another program, until that one closes.
 [IO.File]::WriteAllText("$dir\desk.ps1", 'Add-Type -AssemblyName System.Windows.Forms; $f = New-Object Windows.Forms.Form; $f.Text = "A desktop"; $f.Width = 900; $f.Height = 560; $f.TopMost = $true; $f.Add_Shown({ [IO.File]::WriteAllText("' + "$dir\desk.txt" + '", $f.Handle.ToString()) }); [Windows.Forms.Application]::Run($f)')
-$host1 = Start-Process powershell -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "$dir\desk.ps1"; Start-Sleep 5
+$host1 = Start-Process powershell -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "$dir\desk.ps1"; Start-Sleep 5; $null = [S]::ShowWindow([IntPtr][long](Get-Content "$dir\desk.txt"), 5)
 $wall = Start-Process $Exe -ArgumentList "/w", (Get-Content "$dir\desk.txt") -PassThru; Start-Sleep 8; $wall.Refresh()
 "As a wallpaper: $(!$wall.HasExited), memory $([int]($wall.PrivateMemorySize64 / 1MB)) MB"; if ($wall.HasExited) { $bad += "the wallpaper closed by itself" }
 Picture "wallpaper"
@@ -36,7 +37,7 @@ Register-CimIndicationEvent -ClassName Win32_ProcessStartTrace -SourceIdentifier
 [S]::Press(0x4F)
 $came = $false; foreach ($i in 1..20) { Start-Sleep -Milliseconds 400; if ([S]::Running()) { $came = $true; break } }
 "Ctrl Alt O starts it through Windows: $came"; if (!$came) { $bad += "Windows did not start it" }
-Start-Sleep 6; "SkewPlay runs $(@(Get-Process skewplay).Count) times"; Picture "saver-locked"
+Start-Sleep 6; "SkewPlay runs $(@(Get-Process skewplay -ErrorAction SilentlyContinue).Count) times"; Picture "saver-locked"
 Get-Event | Where-Object { $_.SourceIdentifier -in "began", "ended" } | ForEach-Object { $n = $_.SourceEventArgs.NewEvent; "$($_.TimeGenerated.ToString('HH:mm:ss.fff')) $($_.SourceIdentifier) $($n.ProcessName) $($n.ProcessID) in session $($n.SessionID) from $($n.ParentProcessID) code $($n.ExitStatus)" }
 if (Test-Path "$data\crash.log") { "Crash log:"; Get-Content "$data\crash.log" -Tail 30 }
 Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application Error'} -MaxEvents 3 -ErrorAction SilentlyContinue | Format-List TimeCreated, Message

@@ -23,4 +23,6 @@ jobs:
           $s = Start-Process site\download\SkewPlay-Setup.exe /S -PassThru; $null = $s.WaitForExit(120000); Start-Sleep 4
           Get-Process skewplay -ErrorAction SilentlyContinue | Stop-Process -Force
           $dir = "$env:LOCALAPPDATA\Programs\SkewPlay"; Copy-Item mesa\x64\*.dll $dir
+          # Also for the copy that Windows itself starts.
+          foreach ($where in "User", "Machine") { [Environment]::SetEnvironmentVariable("GALLIUM_DRIVER", "llvmpipe", $where) }; $env:GALLIUM_DRIVER = "llvmpipe"
           powershell -ExecutionPolicy Bypass -File .github/saver.ps1 "$dir\SkewPlay.exe" -Lock
