@@ -12,16 +12,17 @@ foreach ($i in 0..9) {
   $b.Save("$dir\$i.jpg", [Drawing.Imaging.ImageFormat]::Jpeg); $b.Dispose()
 }
 @'
+param($where)
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms
-$until = (Get-Date).AddSeconds(45); $n = 0
-"started in $((Get-Process -Id $PID).SessionId) $(Get-Date -f HH:mm:ss.fff)" | Out-File C:\pic\cam.log
+$until = (Get-Date).AddSeconds(42); $n = 0
+"started in $((Get-Process -Id $PID).SessionId) $(Get-Date -f HH:mm:ss.fff)" | Out-File C:\pic\cam-$where.log
 while ((Get-Date) -lt $until) {
   $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds
   $b = New-Object Drawing.Bitmap $s.Width, $s.Height; $g = [Drawing.Graphics]::FromImage($b)
-  try { $g.CopyFromScreen(0, 0, 0, 0, $b.Size) } catch { "$_" | Out-File C:\pic\cam.log -Append }
+  try { $g.CopyFromScreen(0, 0, 0, 0, $b.Size) } catch { "$_" | Out-File C:\pic\cam-$where.log -Append }
   $p = $b.GetPixel(20, [int]($s.Height / 2))
-  "$(Get-Date -f HH:mm:ss.fff) $($p.R) $($p.G) $($p.B)" | Out-File C:\pic\cam.log -Append
-  if ($n % 6 -eq 0) { $t = New-Object Drawing.Bitmap $b, 480, 360; $t.Save("C:\pic\shot-$('{0:d3}' -f $n).jpg", [Drawing.Imaging.ImageFormat]::Jpeg); $t.Dispose() }
+  "$(Get-Date -f HH:mm:ss.fff) $($p.R) $($p.G) $($p.B)" | Out-File C:\pic\cam-$where.log -Append
+  if ($n % 9 -eq 0) { $t = New-Object Drawing.Bitmap $b, 480, 360; $t.Save("C:\pic\shot-$where-$('{0:d3}' -f $n).jpg", [Drawing.Imaging.ImageFormat]::Jpeg); $t.Dispose() }
   $g.Dispose(); $b.Dispose(); $n++; Start-Sleep -Milliseconds 120
 }
 '@ | Out-File $dir\cam.ps1 -Encoding utf8
@@ -42,14 +43,22 @@ Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public static cl
 "lock: $([L]::LockWorkStation()) $(Get-Date -f HH:mm:ss.fff)"
 Start-Sleep 2
 $sid = (Get-Process -Id $PID).SessionId
-Start-Process $dir\psexec.exe -ArgumentList "-accepteula -nobanner -s -x -i $sid -d powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\pic\cam.ps1" -Wait -RedirectStandardError $dir\ps.log -NoNewWindow
-Get-Content $dir\ps.log
+foreach ($where in @('-x', 'secure'), @('', 'default')) {
+  Start-Process $dir\psexec.exe -ArgumentList "-accepteula -nobanner -s $($where[0]) -i $sid -d powershell.exe -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File C:\pic\cam.ps1 $($where[1])" -Wait -RedirectStandardError $dir\ps.log -NoNewWindow
+}
 Start-Sleep 10
 foreach ($i in 1..4) { Put "$dir\$i.jpg"; Start-Sleep 4 }
-foreach ($i in 5..9) { Put "$dir\$i.jpg"; Start-Sleep -Milliseconds 400 }
-Start-Sleep 12
+function Load { foreach ($p in Get-Process) { try { "$($p.Name)#$($p.Id)=$([int]$p.TotalProcessorTime.TotalMilliseconds)" } catch {} } }
+$was = @{}; Load | ForEach-Object { $k, $v = $_ -split '='; $was[$k] = [int]$v }
+$w = [Diagnostics.Stopwatch]::StartNew(); $n = 0
+while ($w.ElapsedMilliseconds -lt 10000) { $null = Put "$dir\$($n % 10).jpg"; $n++ }
+"as fast as it goes: $n pictures in $($w.ElapsedMilliseconds) ms"
+Load | ForEach-Object { $k, $v = $_ -split '='; if ([int]$v - $was[$k] -gt 200) { "  $k used $([int]$v - $was[$k]) ms" } }
+Put "$dir\5.jpg"
+Get-ChildItem C:\ProgramData\Microsoft\Windows\SystemData -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum | ForEach-Object { "kept by Windows: $($_.Count) files, $($_.Sum) bytes" }
+Start-Sleep 8
 Get-Process LockApp, LogonUI -ErrorAction SilentlyContinue | Format-Table Name, Id, SessionId, CPU
-Get-Content $dir\cam.log | Group-Object { ($_ -split ' ', 2)[1] } | ForEach-Object { "$($_.Group[0])  x$($_.Count)" }
-Get-ChildItem $dir\shot-*.jpg | Select-Object -First 50 | ForEach-Object {
+foreach ($where in 'secure', 'default') { "--- $where"; $last = ''; Get-Content $dir\cam-$where.log | ForEach-Object { $now = ($_ -split ' ', 2)[1]; if ($now -ne $last) { $_; $last = $now } } | Select-Object -First 140 }
+Get-ChildItem $dir\shot-*.jpg | Select-Object -First 60 | ForEach-Object {
   "PICTURE $($_.BaseName)"; $t = [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName)); for ($k = 0; $k -lt $t.Length; $k += 4000) { "P:" + $t.Substring($k, [Math]::Min(4000, $t.Length - $k)) }
 }
