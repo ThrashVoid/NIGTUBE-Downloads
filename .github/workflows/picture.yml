@@ -1,0 +1,17 @@
+name: A lock screen whose picture changes
+on:
+  push:
+    paths: [".github/picture.ps1", ".github/workflows/picture.yml"]
+permissions:
+  contents: read
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-11-arm, windows-2025] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - shell: powershell
+        run: .github\picture.ps1
