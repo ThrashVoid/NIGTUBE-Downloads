@@ -22,10 +22,18 @@ while ((Get-Date) -lt $until) {
   try { $g.CopyFromScreen(0, 0, 0, 0, $b.Size) } catch { "$_" | Out-File C:\pic\cam-$where.log -Append }
   $p = $b.GetPixel(20, [int]($s.Height / 2))
   "$(Get-Date -f HH:mm:ss.fff) $($p.R) $($p.G) $($p.B)" | Out-File C:\pic\cam-$where.log -Append
-  if ($n % 9 -eq 0) { $t = New-Object Drawing.Bitmap $b, 480, 360; $t.Save("C:\pic\shot-$where-$('{0:d3}' -f $n).jpg", [Drawing.Imaging.ImageFormat]::Jpeg); $t.Dispose() }
+  if ($n % 9 -eq 0 -or ($n -ge 130 -and $n -lt 150)) { $t = New-Object Drawing.Bitmap $b, 480, 360; $t.Save("C:\pic\shot-$where-$('{0:d3}' -f $n).jpg", [Drawing.Imaging.ImageFormat]::Jpeg); $t.Dispose() }
   $g.Dispose(); $b.Dispose(); $n++; Start-Sleep -Milliseconds 120
 }
 '@ | Out-File $dir\cam.ps1 -Encoding utf8
+# Windows 11 greets a new account with questions over the whole screen.
+Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public static class M { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f, int x, int y, uint d, System.IntPtr e); }'
+Add-Type -AssemblyName System.Windows.Forms
+$s = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+if ([Environment]::OSVersion.Version.Build -ne 26100) { foreach ($k in 1..7) { $null = [M]::SetCursorPos([int]($s.Width * 0.845), [int]($s.Height * 0.853)); [M]::mouse_event(2, 0, 0, 0, 0); [M]::mouse_event(4, 0, 0, 0, 0); Start-Sleep -Milliseconds 1500 } }
+function Kept { $all = @{}; foreach ($k in 'ContentDeliveryManager', 'Lock Screen', 'Lock Screen\FeedManager', 'Explorer\Advanced', 'DesktopSpotlight\Settings') {
+  $i = Get-Item "HKCU:\Software\Microsoft\Windows\CurrentVersion\$k" -ErrorAction SilentlyContinue; if ($i) { foreach ($n in $i.GetValueNames()) { $all["$k|$n"] = "$($i.GetValue($n))" } } }; $all }
+function Diff($a, $b) { foreach ($k in (@($a.Keys) + @($b.Keys) | Sort-Object -Unique)) { if ($a[$k] -ne $b[$k]) { "  changed $k : '$($a[$k])' -> '$($b[$k])'" } } }
 $null = [Windows.System.UserProfile.LockScreen, Windows.System.UserProfile, ContentType = WindowsRuntime]
 $null = [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime]
 $m = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 }
@@ -38,12 +46,16 @@ function Put($path) {
   $ok = $false; try { $ok = $a.Wait(8000) } catch { "failed: $($_.Exception.InnerException.InnerException)" }
   "$(Get-Date -f HH:mm:ss.fff) put $(Split-Path $path -Leaf): $ok in $($w.ElapsedMilliseconds) ms, now $([Windows.System.UserProfile.LockScreen]::OriginalImageFile)"
 }
+$first = Kept; "rotating or slides:"; $first.Keys | Where-Object { $_ -match 'Rotat|Slide|Creative|338387|Lock Screen' } | ForEach-Object { "  $_ = $($first[$_])" }
+"at first $([Windows.System.UserProfile.LockScreen]::OriginalImageFile)"
+try { $st = [Windows.System.UserProfile.LockScreen]::GetImageStream(); "its picture: $($st.Size) bytes, $($st.ContentType)" } catch { "no picture: $_" }
 Put "$dir\0.jpg"
+Start-Sleep 1; "what setting a picture changed:"; $second = Kept; Diff $first $second
 Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public static class L { [DllImport("user32.dll")] public static extern bool LockWorkStation(); }'
 "lock: $([L]::LockWorkStation()) $(Get-Date -f HH:mm:ss.fff)"
 Start-Sleep 2
 $sid = (Get-Process -Id $PID).SessionId
-foreach ($where in @('-x', 'secure'), @('', 'default')) {
+foreach ($where in @(, @('', 'default'))) {
   Start-Process $dir\psexec.exe -ArgumentList "-accepteula -nobanner -s $($where[0]) -i $sid -d powershell.exe -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File C:\pic\cam.ps1 $($where[1])" -Wait -RedirectStandardError $dir\ps.log -NoNewWindow
 }
 Start-Sleep 10
@@ -59,6 +71,6 @@ Get-ChildItem C:\ProgramData\Microsoft\Windows\SystemData -Recurse -Force -File 
 Start-Sleep 8
 Get-Process LockApp, LogonUI -ErrorAction SilentlyContinue | Format-Table Name, Id, SessionId, CPU
 foreach ($where in 'secure', 'default') { "--- $where"; $last = ''; Get-Content $dir\cam-$where.log | ForEach-Object { $now = ($_ -split ' ', 2)[1]; if ($now -ne $last) { $_; $last = $now } } | Select-Object -First 140 }
-Get-ChildItem $dir\shot-*.jpg | Select-Object -First 60 | ForEach-Object {
+Get-ChildItem $dir\shot-*.jpg | Select-Object -Last 45 | ForEach-Object {
   "PICTURE $($_.BaseName)"; $t = [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName)); for ($k = 0; $k -lt $t.Length; $k += 4000) { "P:" + $t.Substring($k, [Math]::Min(4000, $t.Length - $k)) }
 }
