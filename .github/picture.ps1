@@ -49,13 +49,19 @@ function Put($path) {
 $first = Kept; "rotating or slides:"; $first.Keys | Where-Object { $_ -match 'Rotat|Slide|Creative|338387|Lock Screen' } | ForEach-Object { "  $_ = $($first[$_])" }
 "at first $([Windows.System.UserProfile.LockScreen]::OriginalImageFile)"
 try { $st = [Windows.System.UserProfile.LockScreen]::GetImageStream(); "its picture: $($st.Size) bytes, $($st.ContentType)" } catch { "no picture: $_" }
+foreach ($k in 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\System', 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization', 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon') {
+  $i = Get-Item $k -ErrorAction SilentlyContinue; if ($i) { foreach ($n in $i.GetValueNames()) { if ($n -notmatch 'Password|User|Domain|legal') { "  policy $(Split-Path $k -Leaf)|$n = $($i.GetValue($n))" } } } }
+foreach ($r in 'HKLM', 'HKCU') { $null = New-Item "${r}:\Software\Microsoft\Windows\CurrentVersion\Policies\System" -ErrorAction SilentlyContinue; Set-ItemProperty "${r}:\Software\Microsoft\Windows\CurrentVersion\Policies\System" DisableLockWorkstation 0 -Type DWord }
+Get-Service WSearch, TermService | Format-Table Name, Status; query session
 Put "$dir\0.jpg"
 Start-Sleep 1; "what setting a picture changed:"; $second = Kept; Diff $first $second
 Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public static class L { [DllImport("user32.dll")] public static extern bool LockWorkStation(); }'
 "lock: $([L]::LockWorkStation()) $(Get-Date -f HH:mm:ss.fff)"
 Start-Sleep 2
+"lock apps: $((Get-Process LockApp, LogonUI -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name) in $($_.SessionId)" }) -join ', ')"; query session
+if (!(Get-Process LogonUI -ErrorAction SilentlyContinue)) { rundll32.exe user32.dll,LockWorkStation; Start-Sleep 3; "again: $((Get-Process LockApp, LogonUI -ErrorAction SilentlyContinue).Name)"; Get-WinEvent -FilterHashtable @{LogName='System','Application'; StartTime=(Get-Date).AddSeconds(-40)} -MaxEvents 15 -ErrorAction SilentlyContinue | ForEach-Object { "  event $($_.ProviderName) $($_.Id) $(($_.Message -split "`n")[0])" } }
 $sid = (Get-Process -Id $PID).SessionId
-foreach ($where in @(, @('', 'default'))) {
+foreach ($where in @('-x', 'secure'), @('', 'default')) {
   Start-Process $dir\psexec.exe -ArgumentList "-accepteula -nobanner -s $($where[0]) -i $sid -d powershell.exe -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File C:\pic\cam.ps1 $($where[1])" -Wait -RedirectStandardError $dir\ps.log -NoNewWindow
 }
 Start-Sleep 10
