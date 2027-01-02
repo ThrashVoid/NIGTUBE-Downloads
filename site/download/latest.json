@@ -1,7 +1,7 @@
 {
-  "build": "2027.01.01",
+  "build": "2027.01.07",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "5f447b330aaae8d8359855c1c365e974e1fab26bada83ec5e0ce1a6ef9004d1d",
-  "size": 28783509,
-  "notes": "SkewPlay 5.3.0. New: karaoke and practice mode, lyrics on the desktop and over borderless games, lyrics in Latin letters, shortcuts in any app, lyrics in the mini player, a wake-up timer, a phone remote, headphone presets, light sync, moving playlists between Spotify and YouTube Music, and alerts for new releases. Every lyrics style now fills the whole screen, fonts, colours and stress follow the song better, lyrics show on the lock screen, and 33 faults are fixed. Desktop lyrics, shortcuts, the phone remote and light sync stay off until you turn them on in Settings."
+  "sha256": "437e9eec00e686151d25129e866f7f06b1a04d9efb70ac4cd22ea750356423a5",
+  "size": 31282819,
+  "notes": "SkewPlay 5.4.0. Every screen is redesigned, with a new floating bar and an Update button that works in one click. New: listen together with friends, smart playlists, a song editor, lyric cards, a music visualizer, smooth mixing and even volume, stats and a yearly recap, tap to sync, better search and For you, and your song with its controls over a game (Ctrl Alt G). Lyrics in other scripts show in English letters, words follow the voice more closely, and Ctrl Alt O locks the PC behind full-screen lyrics. Shortcuts stay off until you turn them on in Settings."
 }
