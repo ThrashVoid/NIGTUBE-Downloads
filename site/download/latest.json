@@ -1,7 +1,7 @@
 {
-  "build": "2027.01.07",
+  "build": "2027.01.08",
   "url": "/download/SkewPlay-Setup.exe",
-  "sha256": "437e9eec00e686151d25129e866f7f06b1a04d9efb70ac4cd22ea750356423a5",
-  "size": 31282819,
-  "notes": "SkewPlay 5.4.0. Every screen is redesigned, with a new floating bar and an Update button that works in one click. New: listen together with friends, smart playlists, a song editor, lyric cards, a music visualizer, smooth mixing and even volume, stats and a yearly recap, tap to sync, better search and For you, and your song with its controls over a game (Ctrl Alt G). Lyrics in other scripts show in English letters, words follow the voice more closely, and Ctrl Alt O locks the PC behind full-screen lyrics. Shortcuts stay off until you turn them on in Settings."
+  "sha256": "5dc639e28e2299b54e2f6b8d887532e0610da0e19f74632c85a48df4c33785ab",
+  "size": 31299178,
+  "notes": "SkewPlay 5.5.0. Your own FLAC, ALAC and WAV songs can go straight to the sound card, with up to 24 bits and at their own rate: turn on Exact output for lossless songs in Settings, Playback. Other apps are silent while such a song plays. Now Playing shows the quality of a lossless song, such as FLAC, 24-bit, 96 kHz, and every song starts cleanly from its first moment."
 }
